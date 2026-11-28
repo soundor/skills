@@ -1,0 +1,16 @@
+{
+  "printWidth": 80,
+  "semi": true,
+  "singleQuote": true,
+  "sortImports": true,
+  "sortPackageJson": true,
+  "ignorePatterns": [
+    "assets/brand/**",
+    "website/public/**",
+    "**/.source/**",
+    "**/routeTree.gen.ts",
+    "website/content/docs/skills/**",
+    "website/src/catalog.gen.ts",
+    "LICENSE"
+  ]
+}

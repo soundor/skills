@@ -1,0 +1,66 @@
+---
+title: Your first plugin
+description: What a coding agent does with the Soundor skills when you ask it for a plugin, step by step.
+---
+
+This is the path `soundor-create-plugin` takes, with the other skills where
+they apply. Every command is the official Soundor tooling.
+
+## 1. A brief
+
+The agent turns your request into a brief: an effect or an instrument, mono
+or stereo, MIDI, each parameter's id, range, unit and mapping, meters, the
+runtimes. Parameter ids become permanent once the plugin is used in a
+session, so it settles them first, and shows you what it assumed.
+
+## 2. The project
+
+It checks Node.js, Rust and the platform's linker, then scaffolds:
+
+```npm
+npm create soundor-app@latest my-plugin
+```
+
+The scaffolder asks which runtimes to build (VST3, Web or both); an agent
+without an interactive terminal asks you to run it, or answers through a
+pseudo-terminal. The project has `soundor.config.ts` (the contract),
+`lib/` (the Rust crate) and `src/` (the React UI), with dependencies
+installed and pinned.
+
+## 3. The contract, the DSP and the UI
+
+- The config gets the plugin's identity, parameters, audio layouts and
+  streams for meters (`soundor-plugin-architecture`).
+- The processor in `lib/src/processor.rs` gets real-time-safe DSP:
+  everything allocated in `prepare()`, smoothing, any sample rate and block
+  size (`soundor-dsp`).
+- The UI gets Soundor Components bound to the parameters, laid out around
+  what matters most (`soundor-plugin-design`).
+
+## 4. Proof
+
+- `npm run doctor`, `npm run typecheck` and `npm run test:rust`, with tests
+  that measure the audio: gain, frequency response, silence, extremes,
+  sample rates, block sizes, and zero allocations (`soundor-testing`).
+- A screenshot of the real UI, from a Debug build in Soundor's VST3 host
+  or from the web build in a browser, which the agent opens and checks.
+
+## 5. The build
+
+```npm
+npm run build
+```
+
+The release VST3 lands in `.soundor/dist/vst3/` for the machine's platform,
+and the web build in `.soundor/dist/web/`. The agent tells you where they
+are, how to install the VST3 (`~/.vst3` on Linux,
+`~/Library/Audio/Plug-Ins/VST3` on macOS,
+`C:\Program Files\Common Files\VST3` on Windows), and what it did and did
+not verify.
+
+## When something is wrong
+
+Describe the symptom: "the Tone knob does nothing", "the labels are cut
+off". `soundor-debug-plugin` reproduces it, gathers evidence from the
+running plugin with Soundor Driver and the VST3 host, fixes the cause, and
+adds a test that keeps it fixed.

@@ -1,0 +1,9 @@
+{
+  "ignorePatterns": [
+    "**/.source/**",
+    "**/routeTree.gen.ts",
+    "website/content/docs/skills/**",
+    "website/src/catalog.gen.ts"
+  ],
+  "plugins": ["import", "react", "typescript"]
+}
