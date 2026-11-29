@@ -62,14 +62,27 @@ Run `pnpm check` before finishing a change.
 - **Independent.** Each skill works when it is the only one installed. Name
   another skill (`the soundor-testing skill`) instead of linking to its
   files; relative links must stay inside the skill.
-- **Version-independent.** Teach the workflow. For exact APIs, send agents
-  to the installed CLI help, type declarations and comments, generated SDK,
-  or shipped source. Use current websites for examples, planning, and known
-  limitations; use the matching release tag only if local files don't answer
-  a version-specific question. Name only APIs you verified.
+- **Version-independent.** Teach workflows that carry across releases. Name
+  only APIs you verified, and follow the lookup order below.
 - **Agent-neutral.** No instructions that only one agent can follow.
 - **Recommended libraries.** FunDSP and RustFFT only, for DSP. Do not
   recommend another without a concrete reason agreed in an issue.
+
+## Looking up version-specific APIs
+
+1. **Start with what the project has installed.** Check the version of the
+   package that owns the API; add-ons can be versioned independently. Use the
+   installed CLI's `--help` for commands and flags, TypeScript declarations
+   and JSDoc for exact APIs, and `.soundor/generated/` for the plugin contract
+   and Rust SDK. Read shipped source when you need to confirm behavior.
+2. **Use the official websites for context.** Start with [Soundor](https://soundor.dev/docs),
+   [Components](https://components.soundor.dev/docs), or
+   [Icons](https://icons.soundor.dev/docs) for concepts, examples, feature
+   planning, and known limitations. The sites describe the currently deployed
+   version, so verify capabilities against the installed version before using them.
+3. **Use GitHub as a last resort.** If local files leave a version-specific
+   question unanswered, read the Markdown or source at the release tag matching
+   the exact version of the relevant package.
 
 ## Verify every claim
 
