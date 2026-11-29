@@ -64,8 +64,9 @@ Node.js, Rust with Cargo, and a platform linker for VST3 builds (see
 
 ## Documentation
 
-[skills.soundor.dev](https://skills.soundor.dev/docs) shows every skill and
-reference, generated from the files in [`skills/`](skills). Start with:
+[skills.soundor.dev](https://skills.soundor.dev/docs) shows when to use each
+skill, how to install it, and where to read the full `SKILL.md` on GitHub.
+Start with:
 
 - [Installation](https://skills.soundor.dev/docs/installation): all skills, one skill, agents and options.
 - [Your first plugin](https://skills.soundor.dev/docs/first-plugin): what an agent does with the skills.

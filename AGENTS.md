@@ -19,7 +19,7 @@ package, no installer. Users install the skills with the
   and the only source of their documentation.
 - `scripts/skills.ts`: reads and validates the skills; `scripts/validate.ts`
   runs it (and checks `evals/`); `scripts/generate.ts` writes the website's
-  skill pages (`website/content/docs/skills/`) and catalog
+  skill summaries (`website/content/docs/skills/`) and catalog
   (`website/src/catalog.gen.ts`), both ignored by Git.
 - `website/content/docs/*.mdx`: the site's own guides.
 - `evals/`: evaluation scenarios, run by hand (see its README).

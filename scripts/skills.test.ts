@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { readScenarios } from './evals.ts';
-import {
-  catalog,
-  generate,
-  outsideCode,
-  rewriteLinks,
-  summary,
-} from './generate.ts';
+import { generate, summary } from './generate.ts';
 import { readSkills, relativeLinks } from './skills.ts';
 
 const repository = fileURLToPath(new URL('..', import.meta.url));
@@ -156,56 +156,38 @@ describe('validation', () => {
 });
 
 describe('website generation', () => {
-  test('points links at the pages', () => {
-    const where = { name: 'soundor-a', directory: 'skills/soundor-a' };
-    assert.equal(
-      rewriteLinks(
-        '[r](references/x.md#y) [s](scripts/run.sh) [w](https://a.b)',
-        where,
-        'SKILL.md',
-      ),
-      '[r](/docs/skills/soundor-a/x#y) [s](https://github.com/soundor/skills/blob/main/skills/soundor-a/scripts/run.sh) [w](https://a.b)',
-    );
-    assert.equal(
-      rewriteLinks('[up](../SKILL.md) [sib](y.md)', where, 'references/x.md'),
-      '[up](/docs/skills/soundor-a) [sib](/docs/skills/soundor-a/y)',
-    );
-    assert.equal(
-      rewriteLinks('```\n[r](references/x.md)\n```', where, 'SKILL.md'),
-      '```\n[r](references/x.md)\n```',
-    );
-  });
-
-  test('changes only prose', () => {
-    assert.equal(
-      outsideCode('a\n```\na\n```\na', (t) => t.replaceAll('a', 'b')),
-      'b\n```\na\n```\nb',
-    );
-  });
-
   test('summarises a description by its first sentence', () => {
     assert.equal(summary('Does a thing. Use when testing.'), 'Does a thing.');
   });
 
-  test('writes a page per skill and reference, and the catalog', () => {
+  test('publishes summaries and GitHub links without copying skill or reference content', () => {
     const root = fixture({
       'skills/soundor-a/SKILL.md': skill(
         'soundor-a',
         '# A\n\n## Steps\n\nRead [the ref](references/ref.md).\n',
       ),
       'skills/soundor-a/references/ref.md': '# The ref\n\nDetails.\n',
+      'website/content/docs/skills/soundor-a/ref.md': 'Old generated page.',
       'website/src/.keep': '',
     });
-    const skills = generate(root);
+    generate(root);
     const docs = join(root, 'website/content/docs/skills');
-    const page = readFileSync(join(docs, 'soundor-a/index.md'), 'utf8');
+    const page = readFileSync(join(docs, 'soundor-a.md'), 'utf8');
     assert.match(page, /^---\ntitle: soundor-a\n/);
     assert.match(page, /npx skills add soundor\/skills --skill soundor-a/);
-    assert.match(page, /### Steps/);
-    assert.match(page, /\(\/docs\/skills\/soundor-a\/ref\)/);
-    const reference = readFileSync(join(docs, 'soundor-a/ref.md'), 'utf8');
-    assert.match(reference, /^---\ntitle: The ref\n/);
-    assert.doesNotMatch(reference, /^# The ref/m);
+    assert.match(page, /description: Does a thing\./);
+    assert.match(page, /Use when testing\./);
+    assert.ok(
+      page.includes(
+        'https://github.com/soundor/skills/blob/main/skills/soundor-a/SKILL.md',
+      ),
+    );
+    assert.doesNotMatch(page, /Steps|references\/ref\.md/);
+    assert.deepEqual(readdirSync(docs).sort(), [
+      'index.md',
+      'meta.json',
+      'soundor-a.md',
+    ]);
     const meta = JSON.parse(readFileSync(join(docs, 'meta.json'), 'utf8'));
     assert.deepEqual(meta.pages, ['index', 'soundor-a']);
     const generated = readFileSync(
@@ -213,10 +195,7 @@ describe('website generation', () => {
       'utf8',
     );
     assert.match(generated, /"name": "soundor-a"/);
-    assert.deepEqual(
-      catalog(skills).map((entry) => entry.references),
-      [[{ title: 'The ref', url: '/docs/skills/soundor-a/ref' }]],
-    );
+    assert.match(generated, /"url": "\/docs\/skills\/soundor-a"/);
   });
 
   test('refuses to generate from invalid skills', () => {
