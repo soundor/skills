@@ -1,0 +1,48 @@
+---
+title: Using skills with coding agents
+description: How agents find and use Soundor skills, and how to get the most from them.
+---
+
+## How an agent uses a skill
+
+An agent that supports [Agent Skills](https://agentskills.io/specification)
+reads the name and description of every installed skill when it starts.
+When a task matches a description, it loads that skill's `SKILL.md`, and
+later only the reference files the task needs. Installed skills cost little
+until they are used.
+
+Each Soundor skill's description says when it applies: creating a plugin,
+changing parameters or state, writing DSP, designing the UI, testing,
+debugging. Ask in your own words; naming a skill ("use
+soundor-debug-plugin") makes the choice explicit.
+
+## Agents
+
+The [Skills CLI](https://github.com/vercel-labs/skills) installs skills for
+Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Windsurf,
+Cline, Goose, Roo Code and many more agents; its
+[agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+gives each one's directories. The skills contain no instructions specific to
+one agent.
+
+What the skills need from an agent is the ability to run commands: Soundor's
+CLI, Cargo, the test runners and, to look at the plugin, a script that takes
+screenshots. An agent that can open images can review them, which the
+design and debugging skills ask for.
+
+## Good prompts
+
+- **Say what the plugin is for** and what matters: "a mastering limiter,
+  transparent, with true-peak metering".
+- **Name constraints**: runtimes (VST3, web, both), platforms, existing
+  code to keep.
+- **Ask for evidence**: "show me the screenshot", "tell me which tests
+  you added and what they check".
+
+## What agents verify
+
+The skills tell agents that compiling is not finishing: they run Soundor's
+`doctor`, the Rust and UI tests, look at screenshots of the real UI, and
+build every runtime. Some checks need things a machine may not have: a
+display for the plugin's editor (on Linux, Xvfb stands in), a DAW, or
+speakers. Expect the agent to say what it could not verify.

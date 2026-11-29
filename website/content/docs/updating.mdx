@@ -1,0 +1,40 @@
+---
+title: Updating skills
+description: Check for and install newer versions of the Soundor skills, or remove them.
+---
+
+Skills installed from GitHub do not update themselves. The Skills CLI
+records where each came from and can fetch newer versions.
+
+## Check and update
+
+```npm
+npx skills check
+```
+
+```npm
+npx skills update
+```
+
+`update` asks whether to update project or global skills; `-p` or `-g`
+chooses, and `-y` skips the question. Name skills to update only those:
+`npx skills update soundor-dsp`.
+
+## List and remove
+
+```npm
+npx skills list
+```
+
+```npm
+npx skills remove soundor-dsp
+```
+
+## Staying in step with Soundor
+
+The skills in this repository are written to work with any recent Soundor
+release, because they send agents to the installed version for exact APIs
+(see [independent and version-specific skills](/docs/version-specific-skills)).
+Update them when this site or the
+[repository](https://github.com/soundor/skills) shows changes, and after
+upgrading Soundor itself.

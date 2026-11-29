@@ -1,0 +1,55 @@
+---
+title: Getting started
+description: What Soundor Skills are, and how to start building an audio plugin with a coding agent.
+---
+
+Soundor Skills teach AI coding agents to build audio plugins with
+[Soundor](https://soundor.dev): to create a project the official way, make
+sound architectural choices, write real-time-safe Rust DSP, design the
+interface, test it, and debug it from evidence. They follow the open
+[Agent Skills](https://agentskills.io/specification) format, so any agent
+that supports skills can use them.
+
+## Install
+
+Install every skill into your project with the
+[Skills CLI](https://github.com/vercel-labs/skills):
+
+```npm
+npx skills add soundor/skills
+```
+
+The CLI asks which agents to install them for. [Installation](/docs/installation)
+covers single skills, global installs and non-interactive use.
+
+## Ask for a plugin
+
+Start your agent in an empty folder and describe what you want:
+
+> Make a stereo distortion plugin with drive, tone, mix and an output
+> meter, for VST3 and the web.
+
+The agent picks up `soundor-create-plugin` from its description, and the
+other skills as the work reaches them. [Your first plugin](/docs/first-plugin)
+walks through what happens.
+
+## The skills
+
+| Skill                                                                   | Use it to                                                                          |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [soundor-create-plugin](/docs/skills/soundor-create-plugin)             | Create a working plugin from an empty directory.                                   |
+| [soundor-plugin-architecture](/docs/skills/soundor-plugin-architecture) | Decide between parameters, state, streams and resources; keep sessions compatible. |
+| [soundor-dsp](/docs/skills/soundor-dsp)                                 | Write real-time-safe audio processing in Rust, with FunDSP and RustFFT.            |
+| [soundor-plugin-design](/docs/skills/soundor-plugin-design)             | Design accessible, professional plugin interfaces.                                 |
+| [soundor-testing](/docs/skills/soundor-testing)                         | Choose and write the right tests.                                                  |
+| [soundor-debug-plugin](/docs/skills/soundor-debug-plugin)               | Find and fix bugs with Soundor's Driver, DevTools and VST3 host.                   |
+
+Each skill's page is its `SKILL.md`, with its reference files beside it.
+
+## What you need
+
+The skills drive Soundor's own tools, so the machine needs what Soundor
+needs: Node.js, npm or pnpm, and Rust with Cargo; the web runtime also
+needs Rust's `wasm32-unknown-unknown` target, and VST3 builds the
+platform's linker. See Soundor's
+[getting started guide](https://soundor.dev/docs/getting-started).

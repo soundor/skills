@@ -1,0 +1,28 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Logs
+*.log
+
+# Local env files
+.env
+.env.*
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.sw?
+.DS_Store
+
+# The website's build output and the files its build generates: the skill
+# pages and the catalog come from skills/ (scripts/generate.ts), the rest from
+# Fumadocs and TanStack Start.
+website/dist/
+website/content/docs/skills/
+website/src/catalog.gen.ts
+website/src/routeTree.gen.ts
+.source/
+.tanstack/
+.output/

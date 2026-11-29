@@ -1,0 +1,48 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  # Everything pnpm check runs: formatting, lint, the skills and evaluation
+  # scenarios against the Agent Skills specification, the scripts' tests,
+  # and the website's build (pages generated from skills/, prerendered,
+  # type-checked). The one check to require in branch protection.
+  check:
+    name: Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Check formatting
+        run: pnpm format
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Validate the skills
+        run: pnpm validate
+
+      - name: Test the scripts
+        run: pnpm test
+
+      - name: Build the website
+        run: pnpm build

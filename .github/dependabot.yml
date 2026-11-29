@@ -1,0 +1,56 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    ignore:
+      # Move to a new Node.js major in one change, with .nvmrc and engines.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Etc/UTC
+    # Version updates wait a week after a release; security updates do not.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    groups:
+      pnpm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+      pnpm-major:
+        update-types:
+          - major
+    labels:
+      - dependencies
+    commit-message:
+      prefix: 'chore(deps)'
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+      github-actions-major:
+        update-types:
+          - major
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: 'ci(deps)'

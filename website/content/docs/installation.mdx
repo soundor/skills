@@ -1,0 +1,55 @@
+---
+title: Installation
+description: Install all Soundor skills or one of them, for one project or every project, with the Skills CLI.
+---
+
+Soundor Skills are installed with the [Skills CLI](https://github.com/vercel-labs/skills)
+(the `skills` package on npm). It copies or links each skill's folder into
+the directories your agents read. There is nothing else to install.
+
+## All skills
+
+```npm
+npx skills add soundor/skills
+```
+
+The CLI lists the skills, asks which agents to install them for, and
+installs them into the current project (`.claude/skills/` for Claude Code,
+`.agents/skills/` for Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode
+and others). Commit them to share them with everyone working on the
+project.
+
+## One skill
+
+```npm
+npx skills add soundor/skills --skill soundor-dsp
+```
+
+Repeat `--skill` for several. The [skills page](/docs/skills) has the
+command for every skill. Skills do not depend on each other: each works
+alone, and mentions the others by name when they would help.
+
+## Options
+
+| Option           | Does                                                                      |
+| ---------------- | ------------------------------------------------------------------------- |
+| `--list`, `-l`   | Lists the skills in the repository without installing.                    |
+| `--skill`, `-s`  | Installs only the named skills.                                           |
+| `--agent`, `-a`  | Installs for the named agents, such as `-a claude-code -a codex`.         |
+| `--global`, `-g` | Installs for your user, in every project, instead of the current project. |
+| `--yes`, `-y`    | Skips the prompts, for scripts and CI.                                    |
+| `--copy`         | Copies the files instead of linking them.                                 |
+
+For example, every skill for Claude Code and Codex, without prompts:
+
+```npm
+npx skills add soundor/skills -a claude-code -a codex -y
+```
+
+`npx skills --help` lists every command and option of the version you run.
+
+## Without the CLI
+
+A skill is a folder with a `SKILL.md`. Copying a folder from
+[`skills/`](https://github.com/soundor/skills/tree/main/skills) into your
+agent's skills directory installs it by hand.
