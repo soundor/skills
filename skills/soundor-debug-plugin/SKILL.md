@@ -15,12 +15,14 @@ reading code and guessing.
 
 ## Know the installed tools
 
-Debugging tools are versioned with Soundor. Check the installed versions
-(`npm ls --depth=0`), any bundled skills
-(`find node_modules/soundor node_modules/@soundor -name SKILL.md`; none
-ship yet), `npx soundor driver --help`, and the documentation at
-<https://soundor.dev/docs/driver> and <https://soundor.dev/docs/testing>.
-Use only operations you have confirmed exist.
+Check the installed versions (`npm ls --depth=0`). Use the installed
+CLI's `driver --help` for flags and the Driver package's `.d.ts` files,
+comments, and shipped code for exact calls and behavior. Use the current
+[Driver](https://soundor.dev/docs/driver) and
+[testing](https://soundor.dev/docs/testing) docs for examples and known
+limitations. If local files don't answer a version-specific question, check
+the package's matching GitHub release tag. Use only operations you've
+confirmed are available in the project.
 
 ## The workflow
 

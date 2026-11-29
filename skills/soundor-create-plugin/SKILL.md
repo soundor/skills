@@ -76,20 +76,17 @@ Learn the project from [the project map](references/project-map.md):
 `lib/src/controller.rs`, `lib/tests/`. Everything under `.soundor/` is
 generated: never edit it.
 
-Soundor is pre-1.0 and its API changes between minor releases, so take
-APIs from the installed version, in this order:
+Soundor is pre-1.0 and APIs can change between minor releases.
 
-1. Skills bundled in installed packages:
-   `find node_modules/soundor node_modules/@soundor -name SKILL.md -not -path '*/node_modules/*/node_modules/*'`.
-   No Soundor package ships one yet; use them when they appear.
-2. The generated contract: `.soundor/generated/*.d.ts` and the Rust SDK in
-   `.soundor/generated/rust/soundor/src/` (after `npm run gen`).
-3. Package declarations: `node_modules/@soundor/*/dist/*.d.ts`.
-4. The documentation for that version: <https://soundor.dev/docs>, with an
-   index for agents at <https://soundor.dev/llms.txt> and a Markdown copy of
-   each page at its URL plus `.md`.
-
-Do not use an API you have not found in one of these.
+1. **Check the project first.** Use the installed CLI's `--help`, the
+   packages' `.d.ts` files and comments, and the generated contract and Rust
+   SDK under `.soundor/generated/` (after `npm run gen`). Read the installed
+   package's implementation when the types don't explain the behavior.
+2. **Use the current docs for examples, planning, and known limitations.**
+   Start at <https://soundor.dev/docs> or <https://soundor.dev/llms.txt>.
+   Verify that the installed version supports any API you plan to use.
+3. **If local files leave a question unanswered,** read the Markdown or
+   source at the GitHub release tag matching that package's installed version.
 
 ## 5. Declare the contract
 

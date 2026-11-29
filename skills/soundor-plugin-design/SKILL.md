@@ -17,11 +17,13 @@ conventions users rely on.
 
 ## Start from what exists
 
-1. **Read the installed versions** (`npm ls --depth=0`) and look for
-   bundled skills (`find node_modules/@soundor -name SKILL.md`; none ship
-   yet). Take APIs from the packages' `.d.ts` files and their docs:
-   <https://components.soundor.dev/docs>, <https://icons.soundor.dev/docs>,
-   <https://soundor.dev/docs/react>.
+1. **Read the installed versions** (`npm ls --depth=0`). Use the packages'
+   `.d.ts` files, comments, and shipped code for exact props and exports.
+   Use the current [Components](https://components.soundor.dev/docs),
+   [Icons](https://icons.soundor.dev/docs), and
+   [React](https://soundor.dev/docs/react) docs for examples, design planning,
+   and known limitations. If local files don't answer a version-specific
+   question, check the GitHub release tag for the relevant installed package.
 2. **Use Soundor Components** (`@soundor/components`) for controls,
    menus, meters, plots and layout before drawing your own: they bind to
    parameters (range, mapping, text, reset value, host gestures, undo), and

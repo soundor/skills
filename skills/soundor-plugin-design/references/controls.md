@@ -27,7 +27,7 @@ parser and reset value from the parameter, opens and closes host gestures,
 and records History. For values that are not parameters, pass `value`,
 `onChange` and a range, and keep the value in `state` or React state.
 
-Check each component's props in its documentation for the installed version
+Check each component's props in the installed package's type declarations
 (for example `format`, `size`, `history`, `origin`).
 
 ## Labels, values and units

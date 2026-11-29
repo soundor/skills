@@ -26,7 +26,7 @@ try {
 
 Run with `node`, or `xvfb-run -a node` on Linux without a display. Install
 `@soundor/driver` and `@soundor/vst3-host` at the project's versions. Check
-the Driver's documentation for the installed version's exact calls
+the installed Driver's type declarations for exact calls
 (locators, `screenshot` options, resizing).
 
 **Web**: build (`npm run build:web`), serve `.soundor/dist/web/`, and use

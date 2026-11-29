@@ -1,56 +1,27 @@
 ---
-title: Independent and version-specific skills
-description: Which knowledge lives in these skills, which belongs with each Soundor release, and what agents do meanwhile.
+title: Finding APIs for your installed version
+description: Verify exact APIs locally and use the official docs for examples, planning, and known limitations.
 ---
 
-Soundor is pre-1.0: a minor release can change its APIs. Skills that
-described every API would be wrong for some project, whatever version they
-described. So Soundor's skills come in two kinds.
+Soundor skills teach workflows that carry across releases. Soundor is
+pre-1.0, so APIs can change between minor releases. Check the version of the
+package that owns the API: add-ons can have different versions from Soundor.
 
-## Independent skills: this repository
-
-The skills here teach what does not change with a release: the workflow
-for creating a plugin, architectural decisions, real-time audio and DSP
-practice, interface design, testing strategy and debugging method. They
-name Soundor's tools and conventions, and point agents at the installed
-version for the details.
-
-## Version-specific skills: in Soundor's packages
-
-Exact APIs belong with the code they describe: the CLI and configuration,
-the Rust SDK's processor and controller, parameters, state, streams and
-resources, React components and hooks, Soundor Components and Icons, the
-testing packages, the VST3 host and Soundor Driver. The plan is for each
-Soundor npm package to ship skills for its own version, so a project's
-`node_modules` holds the skills that match its dependencies.
-
-**Status:** no Soundor package ships skills yet. This is planned work in
-the Soundor repositories, not an available feature.
-
-## What agents do until then
-
-Every skill here tells agents to establish the installed version's API
-before using it, in this order:
-
-1. Skills bundled in installed Soundor packages, when they exist:
-
-   ```sh
-   find node_modules/soundor node_modules/@soundor -name SKILL.md
-   ```
-
-2. The generated contract: `.soundor/generated/*.d.ts` and the Rust SDK in
-   `.soundor/generated/rust/soundor/src/`, written by `soundor gen`.
-3. The packages' type declarations in `node_modules/@soundor/*/dist/`.
-4. The documentation: [soundor.dev/docs](https://soundor.dev/docs), with an
-   index for agents at [soundor.dev/llms.txt](https://soundor.dev/llms.txt)
-   and a Markdown version of each page at its URL plus `.md`;
-   [components.soundor.dev](https://components.soundor.dev/docs) and
-   [icons.soundor.dev](https://icons.soundor.dev/docs).
-
-An agent should not use an API it found in none of these.
-
-## Installing bundled skills
-
-When packages ship skills, the Skills CLI's experimental `sync` command
-(`npx skills experimental_sync`) links skills found in `node_modules` into
-agent directories. Its behavior may change: check `npx skills --help`.
+1. **Verify exact APIs locally.** Run the installed CLI with `--help` for
+   commands and flags. Read the installed package's TypeScript declarations
+   and their comments for exports, props, and signatures. For the plugin
+   contract and Rust APIs, read `.soundor/generated/`, including the SDK at
+   `.soundor/generated/rust/soundor/src/`. Inspect the package's shipped
+   implementation if you need to confirm behavior.
+2. **Use the websites for context.** The docs for
+   [Soundor](https://soundor.dev/docs),
+   [Components](https://components.soundor.dev/docs), and
+   [Icons](https://icons.soundor.dev/docs) explain concepts, show examples,
+   and help you plan features and check known limitations. They describe the
+   currently deployed version. Confirm any API or capability your plan depends
+   on against the installed version. Soundor's
+   [Markdown index](https://soundor.dev/llms.txt) links to agent-readable pages.
+3. **Use a matching GitHub release tag as a last resort.** If the local files
+   don't answer a version-specific question, find the release tag for the
+   exact installed version of the relevant package and read its Markdown or
+   source there.

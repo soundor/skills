@@ -25,8 +25,9 @@ Choices the current runtimes do not have are worth saying early: the web
 runtime supports one main input and one main output in mono or stereo only
 (no sidechain, no surround); a VST3 is built on, and for, the machine that
 builds it; `midiEffect` plugins are not supported yet; dynamic latency is
-reported to VST3 hosts as zero. Check the installed version's documentation
-for what changed since.
+reported to VST3 hosts as zero. Check the current
+[Soundor docs](https://soundor.dev/docs) for known limitations and confirm
+against the project's installed runtimes before making a promise.
 
 ## Parameters
 
