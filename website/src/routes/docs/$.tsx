@@ -27,14 +27,25 @@ export const Route = createFileRoute('/docs/$')({
       description: page.data.description ?? '',
     };
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? pageHead({
-          title: `${loaderData.title} | ${siteName}`,
-          description: loaderData.description,
-          path: loaderData.url,
-        })
-      : {},
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const head = pageHead({
+      title: `${loaderData.title} | ${siteName}`,
+      description: loaderData.description,
+      path: loaderData.url,
+    });
+    return {
+      ...head,
+      links: [
+        ...head.links,
+        {
+          rel: 'alternate',
+          type: 'text/markdown',
+          href: `${loaderData.url}.md`,
+        },
+      ],
+    };
+  },
   component: Documentation,
 });
 
