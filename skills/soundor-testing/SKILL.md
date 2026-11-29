@@ -16,13 +16,14 @@ what it should. Each of those needs a test at the layer where it happens.
 ## Use what the installed version provides
 
 Soundor's testing packages are versioned with the framework. Before writing
-a test, check the installed versions (`npm ls --depth=0`), look for bundled
-skills (`find node_modules/soundor node_modules/@soundor -name SKILL.md`;
-none ship yet), and read the APIs in the packages' `.d.ts` files, the
-generated SDK's `testing.rs` (`.soundor/generated/rust/soundor/src/`), and
-<https://soundor.dev/docs/testing>. Install test packages at the version of
-the project's `soundor` package. Prefer these tools to general-purpose
-frameworks: they run the plugin's real contract.
+a test, check the installed versions (`npm ls --depth=0`). Read the packages'
+`.d.ts` files and comments, shipped code, or the generated SDK's `testing.rs`
+(`.soundor/generated/rust/soundor/src/`) for exact APIs. Use the current
+[testing docs](https://soundor.dev/docs/testing) for examples, choosing a test
+strategy, and known limitations. If local files don't answer a version-specific
+question, check the relevant package's matching GitHub release tag. Install
+test packages at the version of the project's `soundor` package. Prefer
+these tools to general-purpose frameworks: they run the plugin's real contract.
 
 ## Which test for which question
 

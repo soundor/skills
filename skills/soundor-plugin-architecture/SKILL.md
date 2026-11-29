@@ -16,13 +16,13 @@ sessions, or glitches the audio.
 ## Work from the installed version
 
 Soundor is pre-1.0; mechanisms are added and refined between minor
-releases. Before relying on one, confirm it in the project's installed
-version, in this order: skills bundled in installed Soundor packages
-(`find node_modules/soundor node_modules/@soundor -name SKILL.md`, none
-ship yet), the generated contract (`.soundor/generated/*.d.ts` and
-`.soundor/generated/rust/soundor/src/`, written by `npm run gen`), the
-packages' `.d.ts` files, then <https://soundor.dev/docs> (agent index at
-<https://soundor.dev/llms.txt>). [What Soundor supports](references/support.md)
+releases. Before relying on one, check the installed CLI help, package
+declarations and comments, shipped code, or the generated contract under
+`.soundor/generated/` (written by `npm run gen`). Use the current
+[Soundor docs](https://soundor.dev/docs) to plan and check known limitations.
+If local files don't answer a version-specific question, check the GitHub
+release tag for that package's installed version.
+[What Soundor supports](references/support.md)
 separates general plugin practice from what Soundor 0.21 implements; never
 promise a capability the installed version lacks.
 

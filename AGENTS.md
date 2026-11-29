@@ -62,10 +62,11 @@ Run `pnpm check` before finishing a change.
 - **Independent.** Each skill works when it is the only one installed. Name
   another skill (`the soundor-testing skill`) instead of linking to its
   files; relative links must stay inside the skill.
-- **Version-independent.** Exact APIs belong in the version-specific skills
-  Soundor's packages will ship. Here, teach the workflow and tell agents to
-  read the installed version (bundled skills, `.soundor/generated`,
-  `.d.ts` files, then soundor.dev). Name only APIs you verified.
+- **Version-independent.** Teach the workflow. For exact APIs, send agents
+  to the installed CLI help, type declarations and comments, generated SDK,
+  or shipped source. Use current websites for examples, planning, and known
+  limitations; use the matching release tag only if local files don't answer
+  a version-specific question. Name only APIs you verified.
 - **Agent-neutral.** No instructions that only one agent can follow.
 - **Recommended libraries.** FunDSP and RustFFT only, for DSP. Do not
   recommend another without a concrete reason agreed in an issue.

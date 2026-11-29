@@ -19,12 +19,12 @@ average does not.
 
 Take the API from the project, not from memory. Run `npm run gen`, then read
 the generated SDK in `.soundor/generated/rust/soundor/src/` (`prelude.rs`,
-`context.rs`, `testing.rs`, and the generated parameters), the crate's
-existing `lib/src/processor.rs` and `lib/tests/`, and any `SKILL.md` that
-installed Soundor packages bundle
-(`find node_modules/soundor node_modules/@soundor -name SKILL.md`; none
-ship yet). The documentation is at <https://soundor.dev/docs/rust-processor>
-(Markdown: add `.md`). In Soundor 0.21 the shape is:
+`context.rs`, `testing.rs`, and the generated parameters), and the crate's
+existing `lib/src/processor.rs` and `lib/tests/`. Use the current
+[processor guide](https://soundor.dev/docs/rust-processor) for examples and
+limitations, and verify them against the generated SDK. If local files
+don't answer a version-specific question, check the matching GitHub
+release tag for the installed `soundor` package. In Soundor 0.21 the shape is:
 
 ```rust
 use soundor::prelude::*;

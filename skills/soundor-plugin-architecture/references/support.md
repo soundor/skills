@@ -1,9 +1,9 @@
 # What Soundor supports
 
 General audio plugin practice, and what Soundor implements as of 0.21.
-Soundor moves quickly: check the installed version's documentation and
-changelog before telling a user something is missing, and before relying on
-something listed here.
+Use the current [Soundor docs](https://soundor.dev/docs) for known limits.
+Before relying on a capability or ruling it out, check the project's
+installed packages and generated contract.
 
 | Concept                           | General practice                     | Soundor 0.21                                                                                                 |
 | --------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
