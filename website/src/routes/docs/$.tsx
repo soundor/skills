@@ -56,6 +56,9 @@ function Documentation() {
   return (
     <DocsLayout
       {...layoutOptions}
+      links={layoutOptions.links.filter(
+        (link) => link.url !== '/docs/changelog',
+      )}
       tree={source.getPageTree()}
       sidebar={{ tabs: false }}
     >

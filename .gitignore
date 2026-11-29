@@ -21,6 +21,7 @@ node_modules
 # Fumadocs and TanStack Start.
 website/dist/
 website/content/docs/skills/
+website/content/docs/changelog.md
 website/src/catalog.gen.ts
 website/src/routeTree.gen.ts
 .source/
