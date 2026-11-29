@@ -29,7 +29,6 @@ export const layoutOptions = {
   },
   githubUrl: repository,
   links: [
-    { text: 'Skills', url: '/docs/skills' },
     { text: 'Changelog', url: '/docs/changelog' },
     { text: 'Soundor', url: `${soundor}/`, external: true },
   ],

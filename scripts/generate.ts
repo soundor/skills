@@ -1,151 +1,52 @@
-/**
- * `pnpm generate`: the website's skill pages and catalog, from skills/.
- *
- * SKILL.md and its references are the documentation; the website shows them
- * rather than copies kept in step by hand. This writes, from scratch each
- * time (the outputs are ignored by Git):
- *
- * - `website/content/docs/skills/`: an overview, a page per skill (its
- *   SKILL.md) and a page per reference, with frontmatter Fumadocs reads and
- *   links between the files turned into links between the pages;
- * - `website/src/catalog.gen.ts`: the skills and their references, for the
- *   home page;
- * - `website/content/docs/changelog.md`: the changelog from CHANGELOG.md.
- *
- * It refuses to write anything while `pnpm validate` would fail.
- */
+/** Generate the website's skill summaries, catalog, and changelog. */
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, normalize, relative, sep } from 'node:path';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { stringify } from 'yaml';
 
-import { linkPath, readSkills, type Skill } from './skills.ts';
+import { readSkills, type Skill } from './skills.ts';
 
-export const repository = 'https://github.com/soundor/skills';
-/** The skills' pages on the website. */
-export const skillsUrl = '/docs/skills';
+const repository = 'https://github.com/soundor/skills';
+const skillsUrl = '/docs/skills';
 
-/** The install command for one skill, or for all of them. */
-export function installCommand(name?: string): string {
+function installCommand(name?: string): string {
   return `npx skills add soundor/skills${name ? ` --skill ${name}` : ''}`;
 }
 
-/** The URL of a skill's page, or of one of its references. */
-export function pageUrl(skill: string, reference?: string): string {
-  return `${skillsUrl}/${skill}${reference ? `/${reference}` : ''}`;
+function pageUrl(skill: string): string {
+  return `${skillsUrl}/${skill}`;
 }
 
-/**
- * The description's first sentence: what the skill does, for the catalog.
- * The rest says when to use it, which the skill's page shows.
- */
+/** The description's first sentence, for the catalog and page header. */
 export function summary(description: string): string {
   const match = /^(.+?[.!?])(?:\s|$)/.exec(description);
   return (match?.[1] ?? description).trim();
-}
-
-/**
- * `markdown` (from `file`, in `skill`) with its relative links pointed at
- * the website: SKILL.md and references at their pages, any other file at
- * GitHub. Code blocks are left as they are.
- */
-export function rewriteLinks(
-  markdown: string,
-  skill: Pick<Skill, 'name' | 'directory'>,
-  file: string,
-): string {
-  const rewrite = (target: string): string => {
-    if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('#')) {
-      return target;
-    }
-    const fragment = /#.*$/.exec(target)?.[0] ?? '';
-    const path = normalize(join(dirname(file), linkPath(target)))
-      .split(sep)
-      .join('/');
-    if (path === 'SKILL.md') return pageUrl(skill.name) + fragment;
-    const reference = /^references\/([^/]+)\.md$/.exec(path);
-    if (reference) return pageUrl(skill.name, reference[1]) + fragment;
-    return `${repository}/blob/main/${skill.directory}/${path}${fragment}`;
-  };
-  return outsideCode(markdown, (part) =>
-    part
-      .replace(
-        /\]\(\s*<?([^)\s>]+)>?((?:\s+"[^"]*")?\s*)\)/g,
-        (_, target: string, title: string) => `](${rewrite(target)}${title})`,
-      )
-      .replace(
-        /^(\s*\[[^\]]+\]:\s*)<?(\S+?)>?((?:\s+"[^"]*")?\s*)$/gm,
-        (_, label: string, target: string, title: string) =>
-          `${label}${rewrite(target)}${title}`,
-      ),
-  );
-}
-
-/** `markdown` with `change` applied to everything outside fenced code. */
-export function outsideCode(
-  markdown: string,
-  change: (prose: string) => string,
-): string {
-  return markdown
-    .split(/(^(?:```|~~~)[^\n]*\n[\s\S]*?^(?:```|~~~)[^\n]*$)/m)
-    .map((part, index) => (index % 2 === 1 ? part : change(part)))
-    .join('');
 }
 
 function page(frontmatter: Record<string, unknown>, body: string): string {
   return `---\n${stringify(frontmatter, { lineWidth: 0 })}---\n\n${body.trim()}\n`;
 }
 
-/** The page of one skill: how to install it, then its SKILL.md. */
-export function skillPage(skill: Skill): string {
-  const references =
-    skill.references.length === 0
-      ? ''
-      : [
-          '',
-          '## References',
-          '',
-          'The skill reads these when a task needs them:',
-          '',
-          ...skill.references.map(
-            (reference) =>
-              `- [${reference.title}](${pageUrl(skill.name, reference.slug)})`,
-          ),
-        ].join('\n');
-  const intro = [
-    '<!-- Generated from SKILL.md by scripts/generate.ts. Edit the skill, not this page. -->',
-    '',
-    '```npm',
-    installCommand(skill.name),
-    '```',
-    '',
-    `[SKILL.md on GitHub](${repository}/blob/main/${skill.directory}/SKILL.md)`,
-    '',
-    '## When an agent uses it',
-    '',
-    skill.description,
-    '',
-    '## Instructions',
-    '',
-    '',
-  ].join('\n');
-  // The page's title replaces the skill's own; its other headings sit under
-  // "Instructions".
-  const body = outsideCode(
-    rewriteLinks(skill.body, skill, 'SKILL.md').replace(/^\s*# [^\n]*\n+/, ''),
-    (prose) =>
-      prose.replace(/^(#{2,5}) /gm, (_, hashes: string) => `${hashes}# `),
-  );
+function skillPage(skill: Skill): string {
+  const description = summary(skill.description);
+  const useWhen = /(?:^|\.\s+)(Use when\b.*)$/s.exec(skill.description)?.[1];
   return page(
-    { title: skill.name, description: summary(skill.description) },
-    `${intro}${body}${references}`,
+    { title: skill.name, description },
+    [
+      ...(useWhen && useWhen !== description ? [useWhen, ''] : []),
+      '```npm',
+      installCommand(skill.name),
+      '```',
+      '',
+      `[Read SKILL.md on GitHub](${repository}/blob/main/${skill.directory}/SKILL.md)`,
+    ].join('\n'),
   );
 }
 
 /** The overview of every skill, at /docs/skills. */
-export function overviewPage(skills: readonly Skill[]): string {
+function overviewPage(skills: readonly Skill[]): string {
   const rows = skills.map(
     (skill) =>
       `| [${skill.name}](${pageUrl(skill.name)}) | ${summary(skill.description).replace(/\|/g, '\\|')} |`,
@@ -153,7 +54,7 @@ export function overviewPage(skills: readonly Skill[]): string {
   const commands = skills.map((skill) => installCommand(skill.name));
   return page(
     {
-      title: 'All skills',
+      title: 'Overview',
       description: `The ${skills.length} Soundor skills, and the command that installs each.`,
     },
     [
@@ -176,32 +77,15 @@ export function overviewPage(skills: readonly Skill[]): string {
   );
 }
 
-export interface CatalogEntry {
-  readonly name: string;
-  readonly summary: string;
-  readonly description: string;
-  readonly url: string;
-  readonly source: string;
-  readonly install: string;
-  readonly references: readonly { title: string; url: string }[];
-}
-
-export function catalog(skills: readonly Skill[]): CatalogEntry[] {
+function catalog(skills: readonly Skill[]) {
   return skills.map((skill) => ({
     name: skill.name,
     summary: summary(skill.description),
-    description: skill.description,
     url: pageUrl(skill.name),
-    source: `${repository}/tree/main/${skill.directory}`,
-    install: installCommand(skill.name),
-    references: skill.references.map((reference) => ({
-      title: reference.title,
-      url: pageUrl(skill.name, reference.slug),
-    })),
   }));
 }
 
-/** Writes the pages and the catalog under `root`. */
+/** Writes the skill pages and the homepage catalog under `root`. */
 export function generate(root: string): readonly Skill[] {
   const { skills, problems } = readSkills(root);
   if (problems.length > 0) {
@@ -223,32 +107,7 @@ export function generate(root: string): readonly Skill[] {
   );
 
   for (const skill of skills) {
-    const directory = join(content, skill.name);
-    mkdirSync(directory);
-    writeFileSync(join(directory, 'index.md'), skillPage(skill));
-    writeFileSync(
-      join(directory, 'meta.json'),
-      `${JSON.stringify({ title: skill.name, pages: skill.references.map((r) => r.slug) }, null, 2)}\n`,
-    );
-    for (const reference of skill.references) {
-      const body = [
-        `<!-- Generated from ${skill.directory}/${reference.file} by scripts/generate.ts. Edit the skill, not this page. -->`,
-        '',
-        `[${skill.name}](${pageUrl(skill.name)}) reads this reference when a task needs it. [Source on GitHub](${repository}/blob/main/${skill.directory}/${reference.file})`,
-        '',
-        rewriteLinks(reference.body, skill, reference.file),
-      ].join('\n');
-      writeFileSync(
-        join(directory, `${reference.slug}.md`),
-        page(
-          {
-            title: reference.title,
-            description: `A reference of the ${skill.name} skill.`,
-          },
-          body,
-        ),
-      );
-    }
+    writeFileSync(join(content, `${skill.name}.md`), skillPage(skill));
   }
 
   writeFileSync(
@@ -277,8 +136,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       changelog.replace(/^# Changelog\r?\n/, ''),
     ),
   );
-  const references = skills.reduce((n, s) => n + s.references.length, 0);
   console.log(
-    `Generated ${skills.length} skill pages and ${references} reference pages in ${relative(root, join(root, 'website/content/docs/skills'))}.`,
+    `Generated ${skills.length} skill pages in ${relative(root, join(root, 'website/content/docs/skills'))}.`,
   );
 }
