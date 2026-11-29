@@ -30,6 +30,7 @@ export const layoutOptions = {
   githubUrl: repository,
   links: [
     { text: 'Skills', url: '/docs/skills' },
-    { text: 'Soundor docs', url: `${soundor}/docs`, external: true },
+    { text: 'Changelog', url: '/docs/changelog' },
+    { text: 'Soundor', url: `${soundor}/`, external: true },
   ],
 } satisfies BaseLayoutProps;

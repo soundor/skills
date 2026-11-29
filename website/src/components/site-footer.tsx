@@ -54,6 +54,13 @@ export function SiteFooter() {
             <Link className={link} to="/docs/$" params={{ _splat: 'skills' }}>
               Skills
             </Link>
+            <Link
+              className={link}
+              to="/docs/$"
+              params={{ _splat: 'changelog' }}
+            >
+              Changelog
+            </Link>
             <a className={link} href={repository}>
               GitHub
             </a>

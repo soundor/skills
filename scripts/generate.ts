@@ -3,18 +3,19 @@
  *
  * SKILL.md and its references are the documentation; the website shows them
  * rather than copies kept in step by hand. This writes, from scratch each
- * time (both are ignored by Git):
+ * time (the outputs are ignored by Git):
  *
  * - `website/content/docs/skills/`: an overview, a page per skill (its
  *   SKILL.md) and a page per reference, with frontmatter Fumadocs reads and
  *   links between the files turned into links between the pages;
  * - `website/src/catalog.gen.ts`: the skills and their references, for the
- *   home page.
+ *   home page;
+ * - `website/content/docs/changelog.md`: the changelog from CHANGELOG.md.
  *
  * It refuses to write anything while `pnpm validate` would fail.
  */
 
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, normalize, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -265,6 +266,17 @@ export function generate(root: string): readonly Skill[] {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const skills = generate(root);
+  const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
+  writeFileSync(
+    join(root, 'website/content/docs/changelog.md'),
+    page(
+      {
+        title: 'Changelog',
+        description: 'New skills, improvements, and fixes.',
+      },
+      changelog.replace(/^# Changelog\r?\n/, ''),
+    ),
+  );
   const references = skills.reduce((n, s) => n + s.references.length, 0);
   console.log(
     `Generated ${skills.length} skill pages and ${references} reference pages in ${relative(root, join(root, 'website/content/docs/skills'))}.`,
