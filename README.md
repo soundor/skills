@@ -70,7 +70,6 @@ Start with:
 
 - [Installation](https://skills.soundor.dev/docs/installation): all skills, one skill, agents and options.
 - [Your first plugin](https://skills.soundor.dev/docs/first-plugin): what an agent does with the skills.
-- [Finding APIs for your installed version](https://skills.soundor.dev/docs/version-specific-skills): where to check exact APIs, examples, and limitations.
 - [Changelog](CHANGELOG.md): what changed in the skills and when.
 
 ## Development
