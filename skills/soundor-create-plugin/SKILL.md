@@ -17,6 +17,10 @@ A Soundor plugin is one project: `soundor.config.ts` declares what it is
 Rust crate that processes audio, and `src/` is the React UI. The same project
 builds a VST3 plugin and a web build that runs in a browser.
 
+This skill uses Soundor 0.22 as its reference. If the project uses a different
+version, check the [release notes](https://github.com/soundor/soundor/releases)
+for changes between versions and verify commands and APIs against the project's packages.
+
 ## 1. Pin down the plugin before writing code
 
 Agree on a short brief with the user, or write down the assumptions you make.

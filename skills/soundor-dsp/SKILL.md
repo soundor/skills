@@ -17,6 +17,10 @@ average does not.
 
 ## Confirm the processor API first
 
+This skill uses Soundor 0.22 as its reference. If the project uses a different
+version, check the [release notes](https://github.com/soundor/soundor/releases)
+for changes between versions.
+
 Take the API from the project, not from memory. Run `npm run gen`, then read
 the generated SDK in `.soundor/generated/rust/soundor/src/` (`prelude.rs`,
 `context.rs`, `testing.rs`, and the generated parameters), and the crate's

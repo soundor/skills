@@ -15,6 +15,10 @@ sessions, or glitches the audio.
 
 ## Work from the installed version
 
+This skill uses Soundor 0.22 as its reference. If the project uses a different
+version, check the [release notes](https://github.com/soundor/soundor/releases)
+for changes between versions.
+
 Soundor is pre-1.0; mechanisms are added and refined between minor
 releases. Before relying on one, check the installed CLI help, package
 declarations and comments, shipped code, or the generated contract under
