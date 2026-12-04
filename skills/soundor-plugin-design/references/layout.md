@@ -11,6 +11,12 @@ A typical editor has three bands:
 3. **Footer or side strip** (optional): input and output gain and meters,
    global options, help.
 
+In a preset selector, use the selection from `soundor:presets` rather than
+tracking a separate React value. Display the saved name for a missing
+preset without implying that its sound was lost. Keep factory presets
+read-only and offer rename or delete only for user presets. See
+[Presets](https://soundor.dev/docs/api/presets) for selection and History.
+
 Decide the focal point first. An equalizer is its graph (Prism gives it most
 of the window); a compressor its gain-reduction meter and threshold; a
 delay its time and feedback. Everything else is secondary and smaller.

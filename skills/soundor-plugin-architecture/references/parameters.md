@@ -5,14 +5,14 @@ version's `@soundor/config` types for every field; this is how to choose.
 
 ## Identity
 
-- The key in `parameters` is the id. Hosts derive the VST3 parameter id from
+- The key in `schema.parameters` is the id. Hosts derive the VST3 parameter id from
   it, and store automation and sessions by it. Pick short camelCase ids
   that describe the control (`cutoff`, `attack`, `wetMix`), and never
   rename one after release. `label` is free to change.
 - For many similar controls (bands, voices), number them in the id
   (`band1Gain`, `band2Gain`) and generate the declarations in the config
   with a loop: the config is TypeScript.
-- Group related parameters with `parameterGroups` and each parameter's
+- Group related parameters with `schema.parameterGroups` and each parameter's
   `group`; hosts show VST3 units for them.
 
 ## Types and ranges
@@ -22,7 +22,11 @@ version's `@soundor/config` types for every field; this is how to choose.
 | Continuous (gain, frequency) | `float32` with `min`, `max`, `default`, `unit` |
 | Count (voices, steps)        | an integer type; hosts space its values evenly |
 | On/off                       | `boolean`                                      |
-| Mode                         | `choice`; options stored by index: append only |
+| Mode                         | `choice` with stable option `value`s           |
+
+Saved state stores choice values. Automation uses normalized positions, so
+adding (even at the end), removing or reordering options can change what
+recorded automation plays. A document migration cannot fix that.
 
 - Store values in the unit the label shows: decibels as decibels, and
   convert to linear gain in the processor.

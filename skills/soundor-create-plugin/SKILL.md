@@ -35,8 +35,8 @@ example. Settle at least:
 
 ## 2. Check the machine
 
-Soundor needs Node.js (`^22.18.0 || >=24.11.0` for Soundor 0.21), npm or
-pnpm, and Rust stable with Cargo. The web runtime also needs
+Check the target Soundor release's Node.js requirement in its package
+manifest. You also need npm or pnpm, and Rust stable with Cargo. The web runtime needs
 `rustup target add wasm32-unknown-unknown`; VST3 needs the platform's linker
 (a C++ compiler driver on Linux, Xcode Command Line Tools on macOS, Visual
 Studio Build Tools on Windows). Check with `node --version`,

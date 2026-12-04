@@ -12,10 +12,10 @@ almost line by line.
 | Kind       | Does it process audio, or make sound from MIDI notes?   | `plugin.kind`: `'effect'` or `'instrument'` |
 | Channels   | Mono, stereo, or both? A sidechain?                     | `audio.buses`, `audio.layouts`              |
 | MIDI       | Does it receive notes or controllers? Send MIDI?        | `midi: { input, output }`                   |
-| Controls   | Which values does the user set, with which ranges?      | `parameters`                                |
+| Controls   | Which values does the user set, with which ranges?      | `schema.parameters`                         |
 | Displays   | Meters, spectra, gain reduction, a playhead?            | `native.streams` or read-only parameters    |
-| Saved data | Anything kept with the session that is not a parameter? | `state`                                     |
-| Presets    | Factory presets?                                        | `presets`                                   |
+| Saved data | Anything kept with the session that is not a parameter? | `schema.state`                              |
+| Presets    | Which settings define the sound? Any factory presets?   | `presets` and field-level `preset` flags    |
 | Window     | Size, and may the user resize it?                       | `editor`                                    |
 | Runtimes   | A VST3 for DAWs, a web build for the browser, or both?  | the runtimes chosen when scaffolding        |
 | Platforms  | Which operating systems must the VST3 run on?           | where it must be built (no cross-builds)    |

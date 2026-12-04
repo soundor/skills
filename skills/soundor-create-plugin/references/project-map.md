@@ -1,12 +1,12 @@
 # The generated project
 
-What `create-soundor-app` makes (Soundor 0.21), who owns each part, and the
+What `create-soundor-app` makes, who owns each part, and the
 scripts it adds. Check the installed version's files: templates change.
 
 ```text
 my-plugin/
-  soundor.config.ts      the plugin's contract: identity, parameters, audio,
-                         MIDI, native API, state, presets, editor, runtimes
+  soundor.config.ts      identity, schema (parameters, groups, state and its
+                         types), audio, MIDI, native API, presets, editor, runtimes
   src/index.tsx          mounts the UI: render(<App />)
   src/App.tsx            the UI, in React with @soundor/react
   lib/Cargo.toml         the Rust crate; depends on the generated SDK by path
@@ -49,6 +49,10 @@ my-plugin/
 and Soundor Driver load, in `.soundor/debug/vst3/`.
 
 ## How the pieces talk
+
+Put saved parameters and state under `schema`, not at the top level. Keep
+factory presets and the native API outside it. Run `gen` after editing and
+check the generated types and Rust SDK before using the new fields.
 
 - UI to processor: **parameters** (`soundor:parameters` in the UI,
   `ctx.params` in Rust) and **state** fields declared with `audio: true`

@@ -100,8 +100,8 @@ domain effect has latency of at least one frame: report it. See
 
 Lookahead, linear-phase filters, FFT frames and oversampling delay the
 output. Declare a fixed `audio.latency` equal to what the DSP adds, and keep
-it constant: dynamic latency is reported to VST3 hosts as zero in Soundor
-0.21. Test the measured delay of an impulse against the declared value.
+it constant: dynamic latency is reported to VST3 hosts as zero. Test the
+measured delay of an impulse against the declared value.
 
 ## Reset
 

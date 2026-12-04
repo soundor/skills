@@ -24,7 +24,7 @@ pnpm create soundor-app@latest my-plugin   # pnpm
 ```
 
 `@latest` takes the current release. Name an exact version
-(`create-soundor-app@0.21.1`) to reproduce a project, or when documentation
+(`create-soundor-app@<version>`) to reproduce a project, or when documentation
 you follow was written for that version.
 
 The directory must not exist. `.` scaffolds into the current directory, and

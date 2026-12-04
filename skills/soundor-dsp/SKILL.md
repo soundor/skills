@@ -24,7 +24,7 @@ existing `lib/src/processor.rs` and `lib/tests/`. Use the current
 [processor guide](https://soundor.dev/docs/rust-processor) for examples and
 limitations, and verify them against the generated SDK. If local files
 don't answer a version-specific question, check the matching GitHub
-release tag for the installed `soundor` package. In Soundor 0.21 the shape is:
+release tag for the installed `soundor` package. The processor shape is:
 
 ```rust
 use soundor::prelude::*;
@@ -43,6 +43,12 @@ impl Processor for PluginProcessor {
 `ctx.audio.channels()` yields each channel's samples in place;
 `ctx.streams`, `ctx.publish`, `ctx.state`, `ctx.resources` and `ctx.midi`
 connect the rest.
+
+For saved DSP settings that aren't parameters, declare bounded fields in
+`schema.state` with `audio: true`. The processor reads the restored values
+through its usual block snapshot. Keep document migrations in the Rust
+crate's migration function, outside `process()`, and rebuild derived DSP
+resources from the restored settings.
 
 ## The real-time rules
 

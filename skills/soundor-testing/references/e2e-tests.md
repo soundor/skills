@@ -104,8 +104,17 @@ test('state survives a save and restore', async () => {
 });
 ```
 
-Store a state saved by a released version as a fixture to test that new
-versions still restore it.
+Keep project documents and user preset files from released versions as
+fixtures. Unit-test each Rust migration against those documents. Then
+restore an old document with `setState()` in the built VST3 and check the
+resulting parameter/state values, UI and audio as applicable. If you ship
+Web, exercise its restore path too. A same-version round trip alone does
+not exercise migration.
+
+Test a plugin preset separately from a host restore: a plugin preset
+changes only the values it carries, leaving excluded settings such as
+bypass and view state alone. Check selection and one-step undo if the load
+opts in to History. See [Schema versions and migration](https://soundor.dev/docs/schema-versions).
 
 ## Audio checks
 

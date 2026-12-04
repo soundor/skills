@@ -1,23 +1,23 @@
 # How the layers communicate
 
 What each Soundor mechanism carries, between which threads, and what it is
-part of. Based on Soundor 0.21; confirm details in the installed version.
+part of. Confirm details in the installed version.
 
-| Mechanism            | From → to                             | Saved with session | DAW automation  | Presets | History (undo) | Real-time safe on the audio side |
-| -------------------- | ------------------------------------- | ------------------ | --------------- | ------- | -------------- | -------------------------------- |
-| Parameter            | UI, controller, host → processor      | yes                | unless `manual` | yes     | yes            | yes (`ctx.params`, per block)    |
-| Read-only parameter  | processor → host, UI                  | no                 | shown only      | no      | no             | yes (`ctx.publish`)              |
-| State                | UI, controller → UI, controller       | yes                | no              | yes     | yes            | not read by the processor        |
-| State, `audio: true` | UI, controller → processor            | yes                | no              | yes     | yes            | yes (`ctx.state`, snapshot)      |
-| Native stream        | processor (or controller) → UI        | no                 | no              | no      | no             | yes (`ctx.streams`, latest wins) |
-| Audio resource       | `prepare()`, controller → processor   | no                 | no              | no      | no             | yes (`ctx.resources`, swapped)   |
-| Native method        | UI → controller                       | no                 | no              | no      | no             | never on the audio thread        |
-| Native event         | controller → UI                       | no                 | no              | no      | no             | never on the audio thread        |
-| `soundor:storage`    | UI ↔ disk (per plugin, all instances) | no (per machine)   | no              | no      | no             | no                               |
+| Mechanism            | From → to                             | Saved with session | DAW automation  | Presets                   | History (undo) | Real-time safe on the audio side |
+| -------------------- | ------------------------------------- | ------------------ | --------------- | ------------------------- | -------------- | -------------------------------- |
+| Parameter            | UI, controller, host → processor      | yes                | unless `manual` | by default, except bypass | yes            | yes (`ctx.params`, per block)    |
+| Read-only parameter  | processor → host, UI                  | no                 | shown only      | no                        | no             | yes (`ctx.publish`)              |
+| State                | UI, controller → UI, controller       | yes                | no              | with `preset: true`       | yes            | not read by the processor        |
+| State, `audio: true` | UI, controller → processor            | yes                | no              | with `preset: true`       | yes            | yes (`ctx.state`, snapshot)      |
+| Native stream        | processor (or controller) → UI        | no                 | no              | no                        | no             | yes (`ctx.streams`, latest wins) |
+| Audio resource       | `prepare()`, controller → processor   | no                 | no              | no                        | no             | yes (`ctx.resources`, swapped)   |
+| Native method        | UI → controller                       | no                 | no              | no                        | no             | never on the audio thread        |
+| Native event         | controller → UI                       | no                 | no              | no                        | no             | never on the audio thread        |
+| `soundor:storage`    | UI ↔ disk (per plugin, all instances) | no (per machine)   | no              | no                        | no             | no                               |
 
 ## Parameters
 
-Declared in `soundor.config.ts`, typed everywhere: `soundor:parameters` in
+Declared under `schema.parameters` in `soundor.config.ts`, typed everywhere: `soundor:parameters` in
 the UI, `ctx.params` (a generated struct, snake_case fields) in the
 processor, `ctx.params.<id>` with `get()`/`set()` in the controller. The
 processor sees one value per block. Writes from any source are clamped and
@@ -25,8 +25,8 @@ snapped to the step; subscribers hear changes, not repeated writes.
 
 ## State
 
-Typed application data, declared under `state` with a default per field,
-using the native type registry (structs, enums, arrays, nullable values).
+Typed application data, declared under `schema.state` with a default per
+field. Named state types (structs and enums) belong in `schema.types`.
 The UI reads it with `soundor:state` (`useStateValue` in React); the
 controller with `ctx.state`. Fields with `audio: true` (numbers, booleans,
 and arrays of them with a `maxLength`) also reach the processor as a
