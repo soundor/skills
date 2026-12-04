@@ -1,7 +1,8 @@
 # Controls
 
 Conventions users expect from every audio plugin, and how Soundor
-Components implement them (0.7; check the installed version's docs).
+Components implement them. Check the installed version's type declarations
+and docs: props and defaults change between releases.
 
 ## Binding
 

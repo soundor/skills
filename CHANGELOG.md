@@ -6,6 +6,20 @@ changes, important corrections, and compatibility notes.
 
 ## 2026-12-04
 
+- Say which value each tool's parameter calls take: Rust and UI tests use
+  ids and plain values, while end-to-end tests, the Driver and the VST3
+  host use labels and normalized positions unless given `{ plain }`. Rust
+  fields are snake_case ids. The new project's `gain` is a 0 to 1 value
+  labelled `dB` and should not be copied.
+- Corrected the generated Rust path to `soundor::Parameters` (in
+  `plugin.rs`) and the parameter location to `schema.parameters` in
+  debugging. Dropped the stale Soundor Components version from the
+  controls reference.
+- Test meters and spectra in Rust with `TestProcessor::stream()` and
+  `stream_buffer()`, and caught panics with `has_failed()`.
+- Check Node with `npm view soundor engines.node` and Driver flags with
+  `npx soundor driver --help`. Added a "Before you finish" checklist to
+  `soundor-debug-plugin`.
 - Updated all six skills for Soundor 0.22: use the versioned schema and
   Rust migrations, distinguish saved documents from host automation, and
   use built-in user presets. Test migrations against saved fixtures and

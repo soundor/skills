@@ -85,8 +85,10 @@ test('Reset restores the default gain', async () => {
 - Await `render`, every interaction, `waitFor`, `findBy…` and
   `advanceTime`. Never wait with `setTimeout`; move animations with
   `advanceTime`.
-- Simulate host-side changes with `testParameters.set()` (automation,
-  read-only meters) and check the UI follows.
+- Simulate host-side changes with `testParameters.set(id, value)`
+  (automation, read-only meters) and check the UI follows. It takes the
+  parameter's id and a plain value in its unit, snapped to the range and
+  step; end-to-end tests take normalized positions instead.
 - Use `testState.restore(document)` with a current or already migrated
   document to check the UI and the restore report. It does not run the Rust
   migration. Use `testPresets` to seed and inspect simulated user preset files.

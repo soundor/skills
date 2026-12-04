@@ -35,6 +35,7 @@ these tools to general-purpose frameworks: they run the plugin's real contract.
 | ---------------------------------------------------------- | ------------------------------------------------------- | -------------------------- |
 | Does the DSP produce the right numbers?                    | Rust: `soundor::testing::TestProcessor`                 | `cargo test`, no host      |
 | Does `process()` allocate?                                 | Rust: `CountingAllocator`                               | `cargo test`               |
+| Do meters and spectra publish the right values?            | Rust: `TestProcessor::stream()`, `stream_buffer()`      | `cargo test`               |
 | Do native methods, state and presets work in Rust?         | Rust: `soundor::testing::TestController`                | `cargo test`               |
 | Does the UI show and change the right values?              | Vitest + `@soundor/testing-library` (simulated runtime) | Node, milliseconds         |
 | Does the real plugin process audio as configured?          | `@soundor/vitest-e2e` `launchHost()`                    | VST3 host, no display      |
@@ -69,6 +70,12 @@ can and cannot see.
 - **Check numbers.** Measure gain, frequency response, latency and
   silence with tolerances suited to the math (0.01 dB for gains, 1e-6 for
   sample equality); assert that signals are not silent before comparing.
+- **Know what each tool's parameter calls take.** Rust and UI tests
+  address a parameter by its id and take plain values (`20000` for 20 kHz);
+  end-to-end tests and the Driver address it by its label and take a
+  normalized 0 to 1 position unless given `{ plain: value }`. The scaffold's
+  0 to 1 gain hides the difference; a frequency or dB range does not.
+  [The tool map](references/tool-map.md) has the table.
 - **Find controls as users do**: by role and name. A control a test
   cannot find that way is one a screen reader cannot either.
 - **Await everything; never sleep.** Use `waitFor`, `findBy…`,

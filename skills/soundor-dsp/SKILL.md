@@ -43,7 +43,8 @@ impl Processor for PluginProcessor {
 }
 ```
 
-`ctx.params.<id>` holds each parameter, typed, once per block;
+`ctx.params.<id>` holds each parameter, typed, once per block, with the
+id in snake_case (`wetMix` is `ctx.params.wet_mix`; streams likewise);
 `ctx.audio.channels()` yields each channel's samples in place;
 `ctx.streams`, `ctx.publish`, `ctx.state`, `ctx.resources` and `ctx.midi`
 connect the rest.

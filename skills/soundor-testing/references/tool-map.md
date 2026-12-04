@@ -12,7 +12,9 @@ used from `lib/tests/` or `#[cfg(test)]` modules.
 - `TestProcessor<P>`: builds and prepares the real processor with a
   sample rate, block size, layout and parameters; `process()` splits input
   into blocks; `parameters_mut()`, `set_parameter()`, `state_mut()`,
-  `transport_mut()`, `prepare()`, `reset()`, `process_buses()`.
+  `transport_mut()`, `prepare()`, `reset()`, `process_buses()`,
+  `midi_input()`; `stream()` and `stream_buffer()` read what the processor
+  last published; `has_failed()` reports a caught panic.
 - `CountingAllocator`: a global allocator counting allocations made by the
   processor's calls; `allocations()` on the harness.
 - `TestController`: runs the controller with its stores, control queue and
@@ -65,6 +67,22 @@ audio, the engine, a DAW.
 Sees: the real binary, the engine's layout and drawing, native input, real
 audio. Needs a Debug build for UI access, and a display (or Xvfb) for the
 editor.
+
+## Parameter values in each tool
+
+The same parameter is addressed differently in each layer. With
+`wetMix: { label: 'Wet Mix', min: 0, max: 100, unit: '%' }`:
+
+| Where                         | Call                                                            | Finds it by           | Value             |
+| ----------------------------- | --------------------------------------------------------------- | --------------------- | ----------------- |
+| Rust processor tests          | `.parameter("wetMix", 40.0)`, `parameters_mut().wet_mix = 40.0` | id (snake_case field) | plain             |
+| UI tests (simulated)          | `testParameters.set('wetMix', 40)`, `parameters.wetMix.set(40)` | id                    | plain             |
+| End-to-end, Driver, VST3 host | `parameter('Wet Mix').set(0.4)`                                 | label (VST3 title)    | normalized 0 to 1 |
+| End-to-end, Driver, VST3 host | `parameter('Wet Mix').set({ plain: 40 })`                       | label                 | plain             |
+
+`get()` on the host side returns `normalized`, `plain` and `display`
+together. Normalized positions follow the parameter's mapping: on a `'log'`
+or power mapping, 0.5 is not the middle of the range.
 
 ## Outside Soundor
 

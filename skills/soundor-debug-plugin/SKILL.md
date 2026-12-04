@@ -19,8 +19,8 @@ This skill uses Soundor 0.22 as its reference. If the project uses a different
 version, check the [release notes](https://github.com/soundor/soundor/releases)
 for changes between versions.
 
-Check the installed versions (`npm ls --depth=0`). Use the installed
-CLI's `driver --help` for flags and the Driver package's `.d.ts` files,
+Check the installed versions (`npm ls --depth=0`). Use
+`npx soundor driver --help` (and `--help` on each subcommand) for flags and the Driver package's `.d.ts` files,
 comments, and shipped code for exact calls and behavior. Use the current
 [Driver](https://soundor.dev/docs/driver) and
 [testing](https://soundor.dev/docs/testing) docs for examples and known
@@ -107,7 +107,19 @@ overflow, alignment, typography, graphs and meters, resizing and scaling.
   what was verified and what could not be (for example, a DAW you do not
   have).
 
-## Report
+## Before you finish
 
-State the symptom, the evidence, the cause, the fix, how it was verified,
-and the regression test that now guards it.
+- [ ] The original reproduction (script, test, screenshot or measurement)
+      shows the symptom before the fix and not after it.
+- [ ] The cause is named with the evidence that showed it, not inferred
+      from reading code.
+- [ ] A regression test at the layer where the bug lived fails without the
+      fix and passes with it.
+- [ ] The relevant suites pass, and no test was deleted, skipped or
+      weakened.
+- [ ] Any diagnostic code (debug streams, `debugId`s added for the
+      investigation, temporary logging in the UI) is removed or
+      deliberately kept.
+- [ ] The report states the symptom, the evidence, the cause, the fix, how
+      it was verified, the regression test that now guards it, and what
+      could not be verified here.

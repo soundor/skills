@@ -39,12 +39,14 @@ example. Settle at least:
 
 ## 2. Check the machine
 
-Check the target Soundor release's Node.js requirement in its package
-manifest. You also need npm or pnpm, and Rust stable with Cargo. The web runtime needs
+Check the target Soundor release's Node.js requirement with
+`npm view soundor@latest engines.node` (or the version you will use) and
+compare it with `node --version`. You also need npm or pnpm, and Rust
+stable with Cargo. The web runtime needs
 `rustup target add wasm32-unknown-unknown`; VST3 needs the platform's linker
 (a C++ compiler driver on Linux, Xcode Command Line Tools on macOS, Visual
-Studio Build Tools on Windows). Check with `node --version`,
-`cargo --version` and `rustup target list --installed`. Do not install
+Studio Build Tools on Windows). Check with `cargo --version` and
+`rustup target list --installed`. Do not install
 toolchains without the user's agreement. After scaffolding,
 `npm run doctor` checks everything.
 
@@ -97,7 +99,10 @@ Soundor is pre-1.0 and APIs can change between minor releases.
 Edit `soundor.config.ts`: give `plugin.id` a reverse-DNS id the user owns
 (`com.example.gain` is only a placeholder; it must never change after a
 release), set `plugin.name`, `kind`, `categories`, the `audio` layouts,
-`midi`, the `parameters`, `native.streams` for meters, and `editor` size.
+`midi`, the `schema.parameters`, `native.streams` for meters, and
+`editor` size. The template's `gain` is a linear 0 to 1 value labelled
+`dB`: replace it with the brief's parameters rather than copying it, and
+store decibels as decibels.
 Then run `npm run gen`, which validates the config and regenerates the
 TypeScript and Rust types. Restart `npm run dev` after any config change.
 
@@ -108,8 +113,9 @@ skill if it is installed.
 ## 6. Write the audio processing
 
 Implement `lib/src/processor.rs`. Parameters arrive typed in `ctx.params`
-once per block; declaring a parameter does nothing to the audio until the
-processor uses it.
+once per block, as snake_case fields (`wetMix` is `ctx.params.wet_mix`);
+declaring a parameter does nothing to the audio until the processor uses
+it.
 
 - Allocate and prepare everything in `prepare()`; `process()` must not
   allocate, free, lock, block, log or do I/O.
@@ -174,7 +180,7 @@ static web build in `.soundor/dist/web/`. Debug builds
 [Install and share](references/install-and-share.md) tells the user where
 the bundle goes and how to serve the web build.
 
-## Done means
+## Before you finish
 
 - [ ] `npm run doctor` reports no failures.
 - [ ] `npm run typecheck` and `npm run test:rust` pass, with tests that
