@@ -80,6 +80,9 @@ test('Reset in the UI restores the default', async () => {
 
 - `parameter('Gain')` finds a parameter by its title (the config's
   `label`); `get()` returns `normalized`, `plain` and `display`.
+- `set(0.25)` takes a normalized 0 to 1 position, not a value in the
+  parameter's unit; pass `{ plain: 1000 }` for 1 kHz. The new project's
+  gain runs from 0 to 1, so both read the same in these examples.
 - Locators (`getByRole`, `getByText`, `getByDebugId`) take strings;
   `getByText(text, { exact: false })` matches part of a text. Matchers
   such as `toHaveText` also accept a RegExp.

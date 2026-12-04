@@ -83,6 +83,10 @@ try {
 Locators take strings; `getByText(text, { exact: false })` matches part of
 a text. A RegExp is not a locator.
 
+`parameter()` finds a parameter by its label. `set(0.25)` takes a
+normalized 0 to 1 position; pass `{ plain: 1000 }` for a value in the
+parameter's unit. Rust and UI tests take plain values by id instead.
+
 ## The VST3 host alone
 
 `launchHost()` from `@soundor/vitest-e2e` (or `@soundor/vst3-host`

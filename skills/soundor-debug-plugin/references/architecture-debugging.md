@@ -8,14 +8,15 @@ boundary by checking the value at each step.
 
 Follow it from the control to the samples:
 
-1. **Declared?** It is in `soundor.config.ts` under `parameters`, and
+1. **Declared?** It is in `soundor.config.ts` under `schema.parameters`, and
    `npx soundor gen --check` passes. Restart `dev` after config changes.
 2. **Does the UI set it?** The control is bound (`parameter={parameters.x}`)
    or calls `parameters.x.set()`. Check with the Driver: drag the control,
    then read `plugin.parameter('Label').get()`; or in a UI test,
    `parameters.x.get()` after `userEvent`.
-3. **Does the host see it?** `launchHost()`, `parameter('Label').set()`,
-   then `get()`: the value, text and range are as declared.
+3. **Does the host see it?** `launchHost()`, `parameter('Label').set()`
+   (normalized 0 to 1, or `{ plain: value }`), then `get()`: the value,
+   text and range are as declared.
 4. **Does the processor read it?** `ctx.params.x` is used in `process()`
    (snake_case: `wetMix` is `ctx.params.wet_mix`). A parameter only read in
    `prepare()` changes nothing until the next prepare.

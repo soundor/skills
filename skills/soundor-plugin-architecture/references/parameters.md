@@ -94,5 +94,7 @@ let mode = ctx.params.mode;                // a generated enum in soundor::choic
 ctx.publish.reduction(-3.5);               // a read-only parameter
 ```
 
-Check the generated `soundor::config::Parameters` and `soundor::choices` in
-`.soundor/generated/rust/soundor/src/` for the exact names.
+Rust field names are the ids in snake_case (`wetMix` is
+`ctx.params.wet_mix`). Check the generated `soundor::Parameters` and
+`soundor::choices` in `.soundor/generated/rust/soundor/src/plugin.rs` for
+the exact names.

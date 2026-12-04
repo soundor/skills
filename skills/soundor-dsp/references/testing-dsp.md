@@ -30,8 +30,18 @@ processor.reset();
 ```
 
 Also: `state_mut()` for `audio: true` state, `transport_mut()`,
-`process_buses` for sidechains and extra outputs, `allocations()` with the
-counting allocator.
+`process_buses` for sidechains and extra outputs, `midi_input()` for
+instruments, `allocations()` with the counting allocator, and:
+
+```rust
+processor.process(&[input]);
+assert_eq!(processor.stream("outputPeak"), Some(0.5)); // latest value, by config name
+let spectrum = processor.stream_buffer::<f32>("spectrum"); // latest committed buffer
+assert!(!processor.has_failed()); // a panic silences the instance until reprepared
+```
+
+`stream()` returns `None` until the processor first publishes, so a meter
+that never publishes fails the test instead of passing silently.
 
 ## Helpers worth writing once
 

@@ -46,7 +46,8 @@ For each parameter, write:
 
 A dB-labelled parameter should hold decibels, converted to linear gain in
 the processor. A linear 0 to 1 value labelled `dB` shows wrong numbers to
-the host.
+the host. The new project's `gain` is exactly that, as a placeholder: do
+not copy its declaration.
 
 ## Example: a stereo distortion
 

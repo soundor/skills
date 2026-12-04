@@ -7,7 +7,9 @@ wiring (see architecture debugging) or depends on what the host does
 (block sizes, sample rate, layout): reproduce that in the test.
 
 Measure, don't listen: compute peak, RMS, the dominant frequency, the
-first non-finite sample, the largest sample-to-sample jump.
+first non-finite sample, the largest sample-to-sample jump. After silence,
+check `has_failed()` on the `TestProcessor`: it is true when a panic
+silenced the instance.
 
 | Symptom                        | Likely causes                                                                                          | Evidence to gather                                                                                |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
