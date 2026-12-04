@@ -74,9 +74,7 @@ test('Reset in the UI restores the default', async () => {
   await plugin.parameter('Gain').set(0.9);
   await expect(plugin.getByText('Gain: 0.90')).toBeVisible();
   await plugin.getByRole('button', { name: 'Reset' }).click();
-  await expect
-    .poll(async () => (await plugin.parameter('Gain').get()).normalized)
-    .toBeCloseTo(0.5);
+  await expect(plugin.parameter('Gain')).toHaveNormalizedValue(0.5);
 });
 ```
 
@@ -85,8 +83,10 @@ test('Reset in the UI restores the default', async () => {
 - Locators (`getByRole`, `getByText`, `getByDebugId`) take strings;
   `getByText(text, { exact: false })` matches part of a text. Matchers
   such as `toHaveText` also accept a RegExp.
-- Always `await` the UI matchers: they retry until the timeout (5 s).
-- Values from the host arrive in their own time: `expect.poll`.
+- Await the UI matchers: `toHaveValueText` checks what assistive technology
+  reads as a control's value, and `toHaveText` checks the node's text.
+- Await `toHaveNormalizedValue` for an exact normalized host value. Use
+  `expect.poll` with `get()` for a tolerance, a range, or a plain-unit value.
 
 ## State, presets and sessions
 
@@ -100,7 +100,7 @@ test('state survives a save and restore', async () => {
 
   const second = await launchHost({ sampleRate: 44_100 });
   await second.setState(state);
-  expect((await second.parameter('Gain').get()).normalized).toBeCloseTo(0.25);
+  await expect(second.parameter('Gain')).toHaveNormalizedValue(0.25);
 });
 ```
 
