@@ -15,6 +15,10 @@ reading code and guessing.
 
 ## Know the installed tools
 
+This skill uses Soundor 0.22 as its reference. If the project uses a different
+version, check the [release notes](https://github.com/soundor/soundor/releases)
+for changes between versions.
+
 Check the installed versions (`npm ls --depth=0`). Use the installed
 CLI's `driver --help` for flags and the Driver package's `.d.ts` files,
 comments, and shipped code for exact calls and behavior. Use the current

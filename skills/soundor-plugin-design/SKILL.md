@@ -17,6 +17,10 @@ conventions users rely on.
 
 ## Start from what exists
 
+This skill uses Soundor 0.22 as its reference. If the project uses a different
+version, check the [release notes](https://github.com/soundor/soundor/releases)
+for changes between versions.
+
 1. **Read the installed versions** (`npm ls --depth=0`). Use the packages'
    `.d.ts` files, comments, and shipped code for exact props and exports.
    Use the current [Components](https://components.soundor.dev/docs),

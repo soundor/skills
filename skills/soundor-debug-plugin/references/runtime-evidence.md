@@ -1,6 +1,6 @@
 # Runtime evidence
 
-How to observe a running Soundor plugin (Soundor 0.21). Every command here
+How to observe a running Soundor plugin. Every command here
 was run against a scaffolded plugin; check `--help` and the documentation
 of the installed version.
 

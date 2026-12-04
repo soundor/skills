@@ -17,6 +17,10 @@ A Soundor plugin is one project: `soundor.config.ts` declares what it is
 Rust crate that processes audio, and `src/` is the React UI. The same project
 builds a VST3 plugin and a web build that runs in a browser.
 
+This skill uses Soundor 0.22 as its reference. If the project uses a different
+version, check the [release notes](https://github.com/soundor/soundor/releases)
+for changes between versions and verify commands and APIs against the project's packages.
+
 ## 1. Pin down the plugin before writing code
 
 Agree on a short brief with the user, or write down the assumptions you make.
@@ -35,8 +39,8 @@ example. Settle at least:
 
 ## 2. Check the machine
 
-Soundor needs Node.js (`^22.18.0 || >=24.11.0` for Soundor 0.21), npm or
-pnpm, and Rust stable with Cargo. The web runtime also needs
+Check the target Soundor release's Node.js requirement in its package
+manifest. You also need npm or pnpm, and Rust stable with Cargo. The web runtime needs
 `rustup target add wasm32-unknown-unknown`; VST3 needs the platform's linker
 (a C++ compiler driver on Linux, Xcode Command Line Tools on macOS, Visual
 Studio Build Tools on Windows). Check with `node --version`,

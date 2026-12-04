@@ -1,9 +1,8 @@
 # The testing tools
 
-What each Soundor testing tool is, as of Soundor 0.21. Package versions
-follow the framework's (`@soundor/vitest-e2e@0.21.1` with
-`soundor@0.21.1`), except the runtimes and the VST3 host, which have their
-own. Check the installed `.d.ts` files for exact APIs.
+Match the Soundor test packages to the project's `soundor` version. The
+runtimes and the VST3 host have their own versions; check their peer
+requirements and the installed `.d.ts` files for exact APIs.
 
 ## Rust: `soundor::testing`
 

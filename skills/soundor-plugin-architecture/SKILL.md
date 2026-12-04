@@ -15,6 +15,10 @@ sessions, or glitches the audio.
 
 ## Work from the installed version
 
+This skill uses Soundor 0.22 as its reference. If the project uses a different
+version, check the [release notes](https://github.com/soundor/soundor/releases)
+for changes between versions.
+
 Soundor is pre-1.0; mechanisms are added and refined between minor
 releases. Before relying on one, check the installed CLI help, package
 declarations and comments, shipped code, or the generated contract under
@@ -23,7 +27,7 @@ declarations and comments, shipped code, or the generated contract under
 If local files don't answer a version-specific question, check the GitHub
 release tag for that package's installed version.
 [What Soundor supports](references/support.md)
-separates general plugin practice from what Soundor 0.21 implements; never
+separates general plugin practice from what Soundor implements; never
 promise a capability the installed version lacks.
 
 ## The three layers
@@ -48,17 +52,18 @@ promise a capability the installed version lacks.
 
 | The value…                                                       | Use                               |
 | ---------------------------------------------------------------- | --------------------------------- |
-| is a control the DAW can automate or show (gain, cutoff, mode)   | parameter                         |
+| is a control the DAW can automate or show (gain, cutoff, mode)   | `schema.parameters`               |
 | is a control hosts must not automate (oversampling factor)       | parameter, `access: 'manual'`     |
 | is measured by the processing and shown to the host (GR meter)   | parameter, `access: 'readOnly'`   |
-| is session data that is not a single number (band list, names)   | `state`                           |
-| is session data the processor needs (a step pattern, a mode)     | `state` with `audio: true`        |
+| is session data that is not a single number (band list, names)   | `schema.state`                    |
+| is session data the processor needs (a step pattern, a mode)     | `schema.state` with `audio: true` |
 | changes constantly and the UI shows its latest (level, spectrum) | `native.streams`                  |
 | is large immutable data the processor reads (wavetable, IR)      | `native.resources`                |
 | is a request from the UI that does work (load a file, analyze)   | `native.methods`, async when slow |
 | is a notification from native code to the UI                     | `native.events`                   |
 | is a user preference shared by every instance                    | `soundor:storage`                 |
-| is files: user presets, samples                                  | `soundor:fs`                      |
+| is a factory or user preset                                      | `soundor:presets`                 |
+| is a file the plugin manages (samples, impulse responses)        | `soundor:fs`                      |
 | only matters while the editor is open (hover, selected tab)      | React state                       |
 
 [How the layers communicate](references/communication.md) gives each
@@ -67,13 +72,14 @@ part of presets and undoable.
 
 ## Rules that protect users' sessions
 
-1. **Ids are permanent.** `plugin.id`, parameter keys, state field names
-   and choice option order are what hosts and sessions store. Rename a
-   label freely; never an id. Add choice options only at the end.
-2. **Ranges and mappings are part of the contract.** DAW automation is
-   recorded in normalized positions, so a new range or mapping changes
-   what existing automation does, and a saved value outside a narrowed
-   range is clamped on restore. Treat such a change as a migration.
+1. **Keep plugin and parameter ids stable.** A new `plugin.id` creates a
+   different plugin. A new parameter key orphans existing automation and
+   host mappings. Labels can change without changing identity.
+2. **Review saved values and automation separately.** Sessions save plain
+   values, including choice option values. Bump `schema.version` and write
+   a Rust migration when an older document needs its values moved or
+   converted. Automation uses normalized positions: changing a range,
+   mapping, or choice list (even appending) can change what it plays.
 3. **The processor owns smoothing.** Parameters arrive once per block;
    ramp or filter them in the processor, never in the UI.
 4. **Gestures wrap drags.** `beginGesture()` on press, `set()` while
@@ -105,8 +111,8 @@ lifecycle.
 ## Before you finish
 
 - [ ] Every value is in the layer and mechanism the tables above give.
-- [ ] No id, choice order, range or mapping of a released plugin changed
-      without a migration plan the user agreed to.
+- [ ] Schema changes preserve older saved values as intended, and changes
+      affecting automation or host mappings have been reviewed separately.
 - [ ] The processor never waits on the UI or the controller.
 - [ ] The plugin works with the editor never opened: parameters,
       automation and restored state all reach the audio.

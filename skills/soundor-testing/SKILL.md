@@ -15,6 +15,10 @@ what it should. Each of those needs a test at the layer where it happens.
 
 ## Use what the installed version provides
 
+This skill uses Soundor 0.22 as its reference. If the project uses a different
+version, check the [release notes](https://github.com/soundor/soundor/releases)
+for changes between versions.
+
 Soundor's testing packages are versioned with the framework. Before writing
 a test, check the installed versions (`npm ls --depth=0`). Read the packages'
 `.d.ts` files and comments, shipped code, or the generated SDK's `testing.rs`

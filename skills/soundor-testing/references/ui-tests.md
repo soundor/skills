@@ -7,7 +7,7 @@ on every change.
 ## Set up
 
 Install at the project's Soundor version (`npm ls soundor`), and Vitest at
-the major the packages support (Vitest 5 for Soundor 0.21):
+the major the packages support (Vitest 5 for Soundor 0.22):
 
 ```sh
 npm install -D vitest@5 @soundor/vitest@<soundor version> \
@@ -32,7 +32,7 @@ export default defineConfig({
 
 Libraries that import `soundor:*` modules, such as Soundor Components and
 Soundor Icons, must be transformed by Vite so the simulated runtime serves
-those imports. With `@soundor/vitest` 0.21, add them to
+those imports. Add them to
 `test.server.deps.inline` (Orbit and Prism do):
 
 ```ts
@@ -87,6 +87,11 @@ test('Reset restores the default gain', async () => {
   `advanceTime`.
 - Simulate host-side changes with `testParameters.set()` (automation,
   read-only meters) and check the UI follows.
+- Use `testState.restore(document)` with a current or already migrated
+  document to check the UI and the restore report. It does not run the Rust
+  migration. Use `testPresets` to seed and inspect simulated user preset files.
+  See [testState](https://soundor.dev/docs/testing/test-state) and
+  [testPresets](https://soundor.dev/docs/testing/test-presets).
 - Mock native methods with `mockNative`, push stream values with
   `publishStream`, emit events with `emitNative`, in the test or
   `beforeEach`.

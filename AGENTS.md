@@ -65,6 +65,11 @@ Run `pnpm check` before finishing a change.
 - **Version-independent.** Teach workflows that carry across releases. Name
   only APIs you verified, and follow the lookup order below.
 - **Agent-neutral.** No instructions that only one agent can follow.
+- **Changelog.** When a skill change alters what agents do, use `feat:`
+  for new capabilities or workflows and `fix:` for corrections in commit
+  messages and PR titles. Add a dated entry to `CHANGELOG.md` in the same
+  PR. Use `docs:` for wording or formatting changes that leave behavior
+  unchanged.
 - **Recommended libraries.** FunDSP and RustFFT only, for DSP. Do not
   recommend another without a concrete reason agreed in an issue.
 

@@ -71,8 +71,17 @@ The first step where the value is wrong is the bug.
 - Automation not shown: the UI keeps its own copy instead of subscribing.
 - Automation recorded wrong: drags lack `beginGesture()`/`endGesture()`, or
   end on only one exit path.
-- Old sessions sound different after an update: an id, choice order, range
-  or mapping changed.
+- Old sessions sound different after an update: restore a document from
+  the old release. Inspect `state.lastRestore()` or the report in the Rust
+  controller's `restored` hook. Compare `savedVersion` and `currentVersion`,
+  check `migrated` and `migrationError`, then inspect replaced and ignored
+  values. Reproduce in the runtime; simulated restore does not run Rust.
+- Only existing automation sounds different: compare parameter keys, ranges,
+  mappings and choice lists. Host automation uses normalized positions and
+  is not rewritten by a schema migration.
+- A preset resets the wrong settings: check `preset` flags separately
+  from `audio: true`. Reproduce with the plugin's preset selector and the
+  host's preset menu separately: a host preset restores the full instance.
 
 ## Native versus web
 
