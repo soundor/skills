@@ -77,6 +77,9 @@ test('Reset restores the default gain', async () => {
 - Render the app, or a whole feature, and test through what it shows.
 - Query by role and name first (`getByRole('adjustable', { name: 'Gain' })`),
   then label, then text. There are no test ids.
+- Assert accessible control values with `toHaveValueText`, and positive states
+  with `toBeChecked` and `toBeExpanded`. Read the state directly if you need
+  to distinguish `false`, `mixed`, and unset.
 - `userEvent` for interactions (one `userEvent.setup()` per test);
   `fireEvent` only for what users cannot do directly.
 - Await `render`, every interaction, `waitFor`, `findBy…` and
