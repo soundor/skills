@@ -63,12 +63,12 @@ import { App } from './App';
 
 test('Reset restores the default gain', async () => {
   const user = userEvent.setup();
-  testParameters.set('gain', 0.8);
+  testParameters.set('gain', -12);
   await render(<App />);
-  expect(screen.getByText('Gain: 0.80')).toBeDefined();
+  expect(screen.getByText('Gain: -12.0 dB')).toBeDefined();
   await user.click(screen.getByRole('button', { name: 'Reset' }));
-  expect(parameters.gain.get()).toBe(0.5);
-  expect(screen.getByText('Gain: 0.50')).toBeDefined();
+  expect(parameters.gain.get()).toBe(0);
+  expect(screen.getByText('Gain: 0.0 dB')).toBeDefined();
 });
 ```
 

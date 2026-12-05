@@ -21,17 +21,17 @@ use my_plugin::PluginProcessor;
 use soundor::testing::TestProcessor;
 
 #[test]
-fn gain_halves_the_signal() {
+fn minus_20_db_is_a_tenth() {
     let mut processor = TestProcessor::<PluginProcessor>::new()
         .sample_rate(48_000.0)
         .block_size(64)
         .channels(2)
-        .parameter("gain", 0.5)
+        .parameter("gain", -20.0) // plain value, in the parameter's dB
         .build();
     let input = vec![1.0_f32; 256];
     let output = processor.process(&[input.clone(), input]);
     // A smoothed gain settles within the first block; check after it.
-    assert!(output[0][64..].iter().all(|&s| (s - 0.5).abs() < 1e-6));
+    assert!(output[0][64..].iter().all(|&s| (s - 0.1).abs() < 1e-6));
 }
 ```
 
@@ -54,7 +54,7 @@ fn processing_does_not_allocate() {
         .build();
     let input = vec![0.25_f32; 4096];
     processor.process(&[input.clone(), input.clone()]);
-    processor.parameters_mut().gain = 0.9;
+    processor.parameters_mut().gain = -6.0;
     processor.process(&[input.clone(), input]);
     assert_eq!(processor.allocations(), 0);
 }

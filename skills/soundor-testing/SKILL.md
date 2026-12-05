@@ -73,8 +73,8 @@ can and cannot see.
 - **Know what each tool's parameter calls take.** Rust and UI tests
   address a parameter by its id and take plain values (`20000` for 20 kHz);
   end-to-end tests and the Driver address it by its label and take a
-  normalized 0 to 1 position unless given `{ plain: value }`. The scaffold's
-  0 to 1 gain hides the difference; a frequency or dB range does not.
+  normalized 0 to 1 position unless given `{ plain: value }`. On the
+  scaffold's −60 to +12 dB gain, `set(0.5)` is −24 dB, not 0.5.
   [The tool map](references/tool-map.md) has the table.
 - **Find controls as users do**: by role and name. A control a test
   cannot find that way is one a screen reader cannot either.

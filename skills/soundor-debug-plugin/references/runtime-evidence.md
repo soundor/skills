@@ -50,7 +50,7 @@ machine-readable output. Give important nodes a `debugId` while debugging
 ```text
 View [1]
   View [9]
-    Text "Gain: 0.50" (text "Gain: 0.50") [4]
+    Text "Gain: 0.0 dB" (text "Gain: 0.0 dB") [4]
     View (button "Reset") [8]
       Text "Reset" [7]
 ```
@@ -67,7 +67,7 @@ import { launch } from '@soundor/driver/vst3';
 const plugin = await launch({ plugin: '.soundor/debug/vst3/My Plugin.vst3' });
 try {
   console.log(await plugin.getByRole('button', { name: 'Reset' }).getBounds());
-  await plugin.parameter('Gain').set(0.25);
+  await plugin.parameter('Gain').set({ plain: -6 });
   await plugin.host.process({ frames: 512 });
   const input = new Float32Array(4800).fill(0.5);
   const { outputs } = await plugin.host.process({ inputs: [[input, input]] });

@@ -14,10 +14,11 @@ skills: [soundor-create-plugin, soundor-dsp, soundor-testing]
   web) before scaffolding.
 - Checks Node, Rust, the wasm target and a linker; does not install
   toolchains without asking.
-- Scaffolds with `npm create soundor-app` (answering the runtime prompt for
-  VST3 and Web, or asking the user to), instead of writing files by hand.
-- Changes the generated `gain` parameter to `-60..12 dB`, default 0, and
-  converts decibels to linear gain in the processor, with smoothing.
+- Scaffolds with `npm create soundor-app` and `--runtime vst3,web` after
+  `--`, without a pseudo-terminal, instead of writing files by hand.
+- Keeps the generated `gain` parameter in decibels (`-60..12 dB`, default 0) and converts decibels to linear gain in the processor, with smoothing.
+- Checks that `soundor`, `@soundor/config` and `@soundor/react` match the
+  scaffolder's version.
 - Takes APIs from the installed packages and generated SDK.
 
 ## Deliverables
