@@ -10,7 +10,10 @@ upload a build anywhere unless asked.
 a bundle for the platform it was built on. Each platform builds its own:
 build on macOS for macOS users and on Windows for Windows users.
 
-Copy or link the bundle where hosts look, then rescan plugins in the DAW:
+Installing means copying or linking the bundle where hosts look, then
+rescanning plugins in the DAW. Hand the user the command; run it yourself
+only when they ask you to install it, since it changes the folders their
+DAWs read (and `ln -sfn` replaces a link already there with that name):
 
 | Platform | One user                        | Everyone                             |
 | -------- | ------------------------------- | ------------------------------------ |
@@ -40,7 +43,9 @@ a user gesture. `?embed` shows the plugin view alone, for an iframe.
 ## What to tell the user
 
 - Where each build is, and which platform the VST3 is for.
-- How to install it (the table above) and that the DAW needs a rescan.
+- How to install it (the table above and the command for their platform),
+  that the DAW needs a rescan, and whether you installed it (only if they
+  asked).
 - What was verified (tests, screenshots, audio checks) and what was not
   (for example, loading it in their DAW).
 - That `plugin.id` and the parameter ids must not change once people use

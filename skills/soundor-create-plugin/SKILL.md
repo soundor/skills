@@ -182,7 +182,8 @@ npm run build
 static web build in `.soundor/dist/web/`. Debug builds
 (`.soundor/debug/`) carry DevTools and are never shipped.
 [Install and share](references/install-and-share.md) tells the user where
-the bundle goes and how to serve the web build.
+the bundle goes and how to serve the web build. Do not install the bundle
+into the user's plugin folders unless they ask.
 
 ## Before you finish
 
