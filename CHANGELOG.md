@@ -6,6 +6,9 @@ changes, important corrections, and compatibility notes.
 
 ## 2026-12-05
 
+- Do not install the built VST3 into the user's plugin folders (such as
+  linking it into `~/.vst3`) unless they ask: give them the command
+  instead.
 - Scaffold with `create-soundor-app`'s flags (`--runtime`, `--pm`), new in
   Soundor 0.22.2, instead of answering its prompts through a
   pseudo-terminal. With npm they go after `--`. Older versions still need
