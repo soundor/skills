@@ -56,7 +56,7 @@ Never assemble a Soundor project by hand: the scaffolder resolves a tested
 set of package versions, writes a lockfile, installs, and runs `soundor gen`.
 
 ```sh
-npm create soundor-app@latest my-plugin
+npm create soundor-app@latest my-plugin -- --runtime vst3,web
 ```
 
 Use npm unless the user asks for pnpm (`pnpm create soundor-app@latest`) or
@@ -64,11 +64,15 @@ the surrounding project already uses it; Yarn and bun are not supported. The
 target directory must not exist. Never run it as `.` in a directory with the
 user's files: it clears the directory.
 
-The scaffolder always asks which runtimes to build (VST3 is preselected;
-Space toggles, Enter confirms) and has no flags to skip the question. If your
-terminal cannot answer prompts, ask the user to run the command, or answer
-through a pseudo-terminal as [scaffolding](references/scaffolding.md)
-describes. It ends by printing the next steps.
+Answer its questions with flags so that it runs the same with or without a
+terminal: `--runtime vst3`, `--runtime web` or `--runtime vst3,web`, from
+the brief. npm keeps flags before `--` for itself, so put the scaffolder's
+after it; pnpm passes them through as they are
+(`pnpm create soundor-app@latest my-plugin --runtime vst3,web`). Without a
+terminal, a question no flag answers fails with an error naming the flag,
+instead of waiting. Do not pass `--yes` as a shortcut: with `.` it clears
+the directory without asking. [Scaffolding](references/scaffolding.md) has
+the flags and older versions. It ends by printing the next steps.
 
 ## 4. Read what was generated, and which versions
 
@@ -100,9 +104,9 @@ Edit `soundor.config.ts`: give `plugin.id` a reverse-DNS id the user owns
 (`com.example.gain` is only a placeholder; it must never change after a
 release), set `plugin.name`, `kind`, `categories`, the `audio` layouts,
 `midi`, the `schema.parameters`, `native.streams` for meters, and
-`editor` size. The template's `gain` is a linear 0 to 1 value labelled
-`dB`: replace it with the brief's parameters rather than copying it, and
-store decibels as decibels.
+`editor` size. The template's `gain` holds decibels (−60 to +12 dB),
+which `lib/src/processor.rs` converts to a linear factor: replace it with
+the brief's parameters, and store decibels as decibels.
 Then run `npm run gen`, which validates the config and regenerates the
 TypeScript and Rust types. Restart `npm run dev` after any config change.
 

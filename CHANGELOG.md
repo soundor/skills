@@ -4,6 +4,19 @@ Changes to the Soundor skills, newest first. Add a dated entry when a change
 affects how agents use the skills, including new or renamed skills, workflow
 changes, important corrections, and compatibility notes.
 
+## 2026-12-05
+
+- Scaffold with `create-soundor-app`'s flags (`--runtime`, `--pm`), new in
+  Soundor 0.22.2, instead of answering its prompts through a
+  pseudo-terminal. With npm they go after `--`. Older versions still need
+  the user's terminal.
+- After scaffolding, check that the CLI, config and React packages match
+  the scaffolder's version: right after a release it can fall back to older
+  ones that do not match the template.
+- The new project's `gain` holds decibels (−60 to +12 dB) from 0.22.2. The
+  Rust, UI, end-to-end and Driver examples now use it: plain values in dB,
+  and the label's `Gain: 0.0 dB`.
+
 ## 2026-12-04
 
 - Say which value each tool's parameter calls take: Rust and UI tests use

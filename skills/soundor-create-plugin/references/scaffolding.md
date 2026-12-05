@@ -3,8 +3,10 @@
 `create-soundor-app` is the official way to start a project. It:
 
 1. asks for the project name (or takes it as the argument);
-2. asks which runtimes to target: VST3 (preselected), Web, or both;
-3. detects the package manager it was started with (npm or pnpm), or asks;
+2. asks which runtimes to target: VST3 (preselected), Web, or both
+   (`--runtime`);
+3. detects the package manager it was started with (npm or pnpm), or asks
+   (`--pm`);
 4. resolves a dependency tree it was tested with (falling back to older
    compatible releases when the newest are not yet installable under the
    package manager's policy) and writes the lockfile;
@@ -19,8 +21,8 @@ own versions).
 ## Commands
 
 ```sh
-npm create soundor-app@latest my-plugin    # npm
-pnpm create soundor-app@latest my-plugin   # pnpm
+npm create soundor-app@latest my-plugin -- --runtime vst3,web   # npm
+pnpm create soundor-app@latest my-plugin --runtime vst3,web     # pnpm
 ```
 
 `@latest` takes the current release. Name an exact version
@@ -28,33 +30,42 @@ pnpm create soundor-app@latest my-plugin   # pnpm
 you follow was written for that version.
 
 The directory must not exist. `.` scaffolds into the current directory, and
-after a confirmation removes everything in it except package-manager
-configuration: never use it where the user has files.
+after a confirmation (or with `--yes`, without one) removes everything in
+it except package-manager configuration: never use it where the user has
+files.
 
-## Answering the prompts without a terminal
+## Flags
 
-The runtime question is always asked; there are no flags for it. An agent
-whose commands run without a terminal sees the prompt and then nothing
-happens, so either ask the user to run the command in their terminal, or
-answer it through a pseudo-terminal. On Linux and macOS, `script` provides
-one; the keys below select VST3 and Web (Down, Space, Enter):
+Pass every answer as a flag, so the command behaves the same with or
+without a terminal:
 
-```sh
-(sleep 10; printf '\033[B'; sleep 1; printf ' '; sleep 1; printf '\r'; sleep 600) \
-  | npm_config_yes=true script -qfec "npm create soundor-app@latest my-plugin" /dev/null
-```
+| Flag                         | Answers                                                                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `my-plugin` (first argument) | the project name                                                                                                         |
+| `--runtime vst3\|web`        | the runtimes; repeat it or separate them with commas (`--runtime vst3,web`)                                              |
+| `--pm npm\|pnpm`             | the package manager, when it cannot tell which one started it                                                            |
+| `--yes`, `-y`                | everything else with the defaults (VST3, the detected package manager or npm), and clears a non-empty `.` without asking |
 
-- `npm_config_yes=true` answers npm's own "Ok to proceed?" for downloading
-  the scaffolder.
-- For VST3 only, send just `\r` (Enter keeps the preselection).
-- On macOS, `script` takes different options:
-  `script -q /dev/null npm create soundor-app@latest my-plugin`.
-- The trailing `sleep` keeps input open while dependencies install; the
-  command ends when the scaffolder prints its next steps.
+- With npm, flags before `--` are npm's own: `npm create soundor-app@latest
+  my-plugin --runtime web` loses the flag. Put the scaffolder's after `--`.
+  pnpm passes them through without one.
+- Without a terminal (or with `CI` set), a question no flag answers ends the
+  run with an error naming the flag, and input that ends early exits
+  non-zero. npm does not ask "Ok to proceed?" for the download either.
+- Avoid `--yes` unless the user wants its defaults: it chooses the runtime
+  for them and empties a non-empty current directory.
+- The flags arrived in `create-soundor-app` 0.22.2. Check the version you
+  run with `npm create soundor-app@<version> -- --help`; if it lists no
+  `--runtime`, it can only ask, so ask the user to run it in their
+  terminal.
 
-Check the result rather than the exit code: `package.json` should list
+A failed run exits non-zero. Then check the result: `package.json` should list
 `@soundor/vst3-runtime`, `@soundor/web-runtime`, or both, and `lib/` should
-exist.
+exist. `soundor`, `@soundor/config` and `@soundor/react` should be the
+scaffolder's own version: right after a release the registry may not list
+the new packages yet, and the scaffolder falls back to older ones, which
+can generate code that does not match the new template. If they differ,
+delete the project and scaffold again later, or tell the user.
 
 ## Adding the other runtime later
 

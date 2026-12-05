@@ -62,27 +62,27 @@ import { expect, test } from 'vitest';
 
 test('gain scales the audio', async () => {
   const host = await launchHost();
-  await host.parameter('Gain').set(0.25);
+  await host.parameter('Gain').set({ plain: -20 });
   await host.process({ frames: 512 }); // the processor gets the change here
   const tone = sine(440, { seconds: 0.25, amplitude: 0.5 });
   const { outputs } = await host.process({ inputs: [[tone, tone]] });
-  expect(peak(outputs[0]!)).toBeCloseTo(0.125, 3);
+  expect(peak(outputs[0]!)).toBeCloseTo(0.05, 3);
 });
 
 test('Reset in the UI restores the default', async () => {
   const plugin = await launchPlugin();
-  await plugin.parameter('Gain').set(0.9);
-  await expect(plugin.getByText('Gain: 0.90')).toBeVisible();
+  await plugin.parameter('Gain').set({ plain: 6 });
+  await expect(plugin.getByText('Gain: 6.0 dB')).toBeVisible();
   await plugin.getByRole('button', { name: 'Reset' }).click();
-  await expect(plugin.parameter('Gain')).toHaveNormalizedValue(0.5);
+  await expect(plugin.getByText('Gain: 0.0 dB')).toBeVisible();
 });
 ```
 
 - `parameter('Gain')` finds a parameter by its title (the config's
   `label`); `get()` returns `normalized`, `plain` and `display`.
 - `set(0.25)` takes a normalized 0 to 1 position, not a value in the
-  parameter's unit; pass `{ plain: 1000 }` for 1 kHz. The new project's
-  gain runs from 0 to 1, so both read the same in these examples.
+  parameter's unit; pass `{ plain: -20 }` for −20 dB. On the new project's
+  −60 to +12 dB gain, `set(0.25)` is −42 dB.
 - Locators (`getByRole`, `getByText`, `getByDebugId`) take strings;
   `getByText(text, { exact: false })` matches part of a text. Matchers
   such as `toHaveText` also accept a RegExp.

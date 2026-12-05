@@ -18,14 +18,13 @@ session, so it settles them first, and shows you what it assumed.
 It checks Node.js, Rust and the platform's linker, then scaffolds:
 
 ```npm
-npm create soundor-app@latest my-plugin
+npm create soundor-app@latest my-plugin -- --runtime vst3,web
 ```
 
-The scaffolder asks which runtimes to build (VST3, Web or both); an agent
-without an interactive terminal asks you to run it, or answers through a
-pseudo-terminal. The project has `soundor.config.ts` (the contract),
-`lib/` (the Rust crate) and `src/` (the React UI), with dependencies
-installed and pinned.
+The runtimes (VST3, Web or both) come from the brief as flags, so the
+scaffolder needs no interactive terminal. The project has
+`soundor.config.ts` (the contract), `lib/` (the Rust crate) and `src/` (the
+React UI), with dependencies installed and pinned.
 
 ## 3. The contract, the DSP and the UI
 
