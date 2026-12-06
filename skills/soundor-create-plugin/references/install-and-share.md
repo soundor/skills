@@ -13,7 +13,9 @@ build on macOS for macOS users and on Windows for Windows users.
 Installing means copying or linking the bundle where hosts look, then
 rescanning plugins in the DAW. Hand the user the command; run it yourself
 only when they ask you to install it, since it changes the folders their
-DAWs read (and `ln -sfn` replaces a link already there with that name):
+DAWs read. The link points at the build output, so later builds need no
+new link; `ln` without `-f` refuses to replace anything already there with
+that name, so leave a refusal to the user instead of forcing it:
 
 | Platform | One user                        | Everyone                             |
 | -------- | ------------------------------- | ------------------------------------ |
@@ -22,7 +24,7 @@ DAWs read (and `ln -sfn` replaces a link already there with that name):
 | Windows  | —                               | `C:\Program Files\Common Files\VST3` |
 
 ```sh
-mkdir -p ~/.vst3 && ln -sfn "$PWD/.soundor/dist/vst3/My Plugin.vst3" ~/.vst3/
+mkdir -p ~/.vst3 && ln -sn "$PWD/.soundor/dist/vst3/My Plugin.vst3" ~/.vst3/
 ```
 
 - A release build has no DevTools and its UI compiled to bytecode. Debug

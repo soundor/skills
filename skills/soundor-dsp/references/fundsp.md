@@ -16,9 +16,8 @@ fundsp = { version = "0.23", default-features = false, features = ["std"] }
 The default features add `files` (audio file I/O through Symphonia) and
 `fft` (FFT convolution); a plugin rarely needs either, and both add code
 and dependencies to the VST3 and the WebAssembly build. Turn one on only
-when you use it. Check the newest release on <https://crates.io/crates/fundsp>
-and read the docs for the version in `lib/Cargo.lock`: FunDSP's API
-changes between 0.x releases. Soundor Prism uses 0.23 with exactly these
+when you use it. Check the newest release with `cargo info fundsp` and
+read the docs for the version in `lib/Cargo.lock`: FunDSP's API changes between 0.x releases. Soundor Prism uses 0.23 with exactly these
 features, natively and in its web build.
 
 ## Imports
