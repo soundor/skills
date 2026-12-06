@@ -4,6 +4,13 @@ Changes to the Soundor skills, newest first. Add a dated entry when a change
 affects how agents use the skills, including new or renamed skills, workflow
 changes, important corrections, and compatibility notes.
 
+## 2026-12-06
+
+- The VST3 install command links with `ln -sn` instead of `ln -sfn`, so it
+  never replaces something already in the user's plugin folder.
+- Check FunDSP's newest release with `cargo info fundsp` instead of
+  reading crates.io's page.
+
 ## 2026-12-05
 
 - Do not install the built VST3 into the user's plugin folders (such as
