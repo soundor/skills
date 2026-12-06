@@ -18,13 +18,15 @@ session, so it settles them first, and shows you what it assumed.
 It checks Node.js, Rust and the platform's linker, then scaffolds:
 
 ```npm
-npm create soundor-app@latest my-plugin -- --runtime vst3,web
+npm create soundor-app@0.23 my-plugin -- --runtime vst3,web --e2e
 ```
 
 The runtimes (VST3, Web or both) come from the brief as flags, so the
-scaffolder needs no interactive terminal. The project has
-`soundor.config.ts` (the contract), `lib/` (the Rust crate) and `src/` (the
-React UI), with dependencies installed and pinned.
+scaffolder needs no interactive terminal. `@0.23` is the Soundor release
+the skills are aligned with; the agent does not move past it on its own.
+The project has `soundor.config.ts` (the contract), `lib/` (the Rust
+crate) and `src/` (the React UI), each with tests, and dependencies
+installed and pinned.
 
 ## 3. The contract, the DSP and the UI
 
@@ -38,9 +40,11 @@ React UI), with dependencies installed and pinned.
 
 ## 4. Proof
 
-- `npm run doctor`, `npm run typecheck` and `npm run test:rust`, with tests
-  that measure the audio: gain, frequency response, silence, extremes,
-  sample rates, block sizes, and zero allocations (`soundor-testing`).
+- `npm run doctor`, `npm run typecheck`, `npm test` (the UI) and
+  `npm run test:rust`, with tests that measure the audio: gain, frequency
+  response, silence, extremes, sample rates, block sizes, and zero
+  allocations; then the end-to-end tests of the built VST3 and web build
+  (`soundor-testing`).
 - A screenshot of the real UI, from a Debug build in Soundor's VST3 host
   or from the web build in a browser, which the agent opens and checks.
 

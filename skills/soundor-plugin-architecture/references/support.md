@@ -22,7 +22,8 @@ installed packages and generated contract.
 | Undo                              | host or plugin undo                  | the plugin's History for parameter and state edits                                                                |
 | UI to DSP data                    | lock-free queues                     | parameters, audio state, resources; no arbitrary queues                                                           |
 | DSP to UI data                    | lock-free queues                     | read-only parameters, native streams                                                                              |
-| Editor resizing                   | host-negotiated                      | `editor.resizable`, `resize: 'layout'` or `'scale'`, limits, `fit`                                                |
+| Editor resizing                   | host-negotiated                      | `editor.resizable` (scales by default), `resize: 'layout'`, limits, `fit`                                         |
+| Opening a web page                | system browser                       | `openURL()` (`soundor:host`) and `Link`, on user input; `http:`, `https:`, `mailto:`                              |
 | Accessibility                     | platform APIs                        | UI Automation, AT-SPI, macOS bridge, ARIA on the web                                                              |
 | GPU drawing                       | OpenGL, Metal                        | Canvas 2D (Skia) and WebGL 2 (ANGLE) in the native engine                                                         |
 | Code signing                      | per-platform                         | macOS signing with an identity from the keychain; notarization is a separate step                                 |

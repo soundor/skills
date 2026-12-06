@@ -32,8 +32,8 @@ Each command connects, does one thing, prints, and disconnects:
 export SOUNDOR_DEVTOOLS_SESSION=/tmp/soundor-devtools-…/….json
 npx soundor driver targets --json           # connected plugin instances
 npx soundor driver tree                     # the native UI tree
-npx soundor driver inspect --role button --name Reset   # bounds, styles, accessibility
-npx soundor driver click --role button --name Reset
+npx soundor driver inspect --role button --name "Reset Gain"  # bounds, styles
+npx soundor driver click --role button --name "Reset Gain"
 npx soundor driver drag gain-knob --dy -40  # by debugId; --steps for smoothness
 npx soundor driver type "440" --debug-id freq-field
 npx soundor driver key Enter
@@ -45,14 +45,19 @@ or by `--role` with `--name`, or by `--text`. Add `--json` for
 machine-readable output. Give important nodes a `debugId` while debugging
 (`<View debugId="meter">`); it is invisible to users.
 
-`tree` output looks like this; the numbers are node ids:
+`tree` output looks like this (shortened); the numbers are node ids:
 
 ```text
 View [1]
-  View [9]
-    Text "Gain: 0.0 dB" (text "Gain: 0.0 dB") [4]
-    View (button "Reset") [8]
-      Text "Reset" [7]
+  View [32]
+    View [18]
+      View [9]
+        Text "Gain" (text "Gain") [7]
+        Text "0.0 dB" (text "0.0 dB") [8]
+      View (adjustable "Gain") [13]
+      View [17]
+        View (button "Reset Gain") [16]
+          Text "Reset" [15]
 ```
 
 ## Soundor Driver from a script
@@ -66,13 +71,14 @@ import { launch } from '@soundor/driver/vst3';
 
 const plugin = await launch({ plugin: '.soundor/debug/vst3/My Plugin.vst3' });
 try {
-  console.log(await plugin.getByRole('button', { name: 'Reset' }).getBounds());
+  const reset = plugin.getByRole('button', { name: 'Reset Gain' });
+  console.log(await reset.getBounds());
   await plugin.parameter('Gain').set({ plain: -6 });
   await plugin.host.process({ frames: 512 });
   const input = new Float32Array(4800).fill(0.5);
   const { outputs } = await plugin.host.process({ inputs: [[input, input]] });
   console.log('last sample', outputs[0][0][4799]);
-  await plugin.getByRole('button', { name: 'Reset' }).click();
+  await reset.click();
   console.log(await plugin.parameter('Gain').get()); // normalized, plain, display
   await plugin.screenshot({ path: 'after.png' });
 } finally {

@@ -13,8 +13,8 @@ cargo test --manifest-path lib/Cargo.toml <filter>
 ## The harness
 
 ```rust
+use plugin::PluginProcessor;
 use soundor::testing::TestProcessor;
-use my_plugin::PluginProcessor;
 
 let mut processor = TestProcessor::<PluginProcessor>::new()
     .sample_rate(48_000.0)

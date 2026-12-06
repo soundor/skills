@@ -2,7 +2,9 @@
 
 The crate in `lib/` is tested with Cargo and the SDK's harness. A new
 project already has `lib/tests/processor.rs`, `controller.rs` and
-`realtime.rs`.
+`realtime.rs` (unless scaffolded with `--no-rust-tests`). The library is
+named `plugin` (`[lib]` in `lib/Cargo.toml`), so tests import
+`plugin::PluginProcessor`.
 
 ```sh
 npm run test:rust                                            # gen + cargo test
@@ -17,7 +19,7 @@ use is generated. Commit `lib/Cargo.lock`.
 ## Processor
 
 ```rust
-use my_plugin::PluginProcessor;
+use plugin::PluginProcessor;
 use soundor::testing::TestProcessor;
 
 #[test]
@@ -49,7 +51,7 @@ static ALLOCATOR: CountingAllocator = CountingAllocator;
 
 #[test]
 fn processing_does_not_allocate() {
-    let mut processor = TestProcessor::<my_plugin::PluginProcessor>::new()
+    let mut processor = TestProcessor::<plugin::PluginProcessor>::new()
         .block_size(512)
         .build();
     let input = vec![0.25_f32; 4096];

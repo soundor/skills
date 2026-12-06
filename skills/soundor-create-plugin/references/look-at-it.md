@@ -7,10 +7,10 @@ rendering and open the image.
 
 `@soundor/driver/vst3` loads a Debug build in Soundor's VST3 host, opens its
 editor, and gives a Driver for the UI beside the host for audio. Install the
-Driver at the project's Soundor version:
+Driver at the project's Soundor version (0.23 for these skills):
 
 ```sh
-npm install -D @soundor/driver@<soundor version>
+npm install -D --save-exact @soundor/driver@0.23
 npx soundor build vst3 --debug
 ```
 
@@ -49,7 +49,9 @@ npm run build:web
 npx vite preview --outDir .soundor/dist/web --port 4173
 ```
 
-Any static server works (`python3 -m http.server` in `.soundor/dist/web`).
+A project with web end-to-end tests has its own server,
+`node scripts/serve.ts 4173`; any static server works
+(`python3 -m http.server` in `.soundor/dist/web`).
 Then capture it with Playwright, in a script or from its CLI:
 
 ```sh

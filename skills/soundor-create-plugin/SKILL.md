@@ -14,12 +14,26 @@ has been seen working. A plugin that only compiles is not done.
 
 A Soundor plugin is one project: `soundor.config.ts` declares what it is
 (identity, parameters, audio buses, the native API, runtimes), `lib/` is the
-Rust crate that processes audio, and `src/` is the React UI. The same project
-builds a VST3 plugin and a web build that runs in a browser.
+Rust crate that processes audio, and `src/` is the React UI, each with its
+tests. The same project builds a VST3 plugin and a web build that runs in a
+browser.
 
-This skill uses Soundor 0.22 as its reference. If the project uses a different
-version, check the [release notes](https://github.com/soundor/soundor/releases)
-for changes between versions and verify commands and APIs against the project's packages.
+This skill is aligned with Soundor 0.23 (`soundor`, `@soundor/config`,
+`@soundor/react` and the test packages at 0.23), Soundor Components 0.9
+and Soundor Icons 0.5. Check what the project has with `npm ls --depth=0`.
+
+- **Stay on these versions.** Start new projects with them, and do not
+  upgrade a project past them (to Soundor 0.24, Components 0.10 or Icons
+  0.6) on your own, even when a newer release exists; patch releases
+  (0.23.x, 0.9.x, 0.5.x) are fine. If the user asks for a newer release,
+  tell them this skill was written for 0.23 before you go on.
+- **A project on an older or newer version**: work on it as it is, without
+  changing its versions unless the user asks, and tell them that this skill
+  is aligned with 0.23, so something it describes may be missing or work
+  differently in their version.
+- **Use exactly the API of the installed packages**, not what you remember
+  of Soundor and not only this skill's examples: confirm every call against
+  the project's packages, as step 4 describes.
 
 ## 1. Pin down the plugin before writing code
 
@@ -39,8 +53,8 @@ example. Settle at least:
 
 ## 2. Check the machine
 
-Check the target Soundor release's Node.js requirement with
-`npm view soundor@latest engines.node` (or the version you will use) and
+Check Soundor 0.23's Node.js requirement with
+`npm view soundor@0.23 engines.node` and
 compare it with `node --version`. You also need npm or pnpm, and Rust
 stable with Cargo. The web runtime needs
 `rustup target add wasm32-unknown-unknown`; VST3 needs the platform's linker
@@ -53,26 +67,31 @@ toolchains without the user's agreement. After scaffolding,
 ## 3. Scaffold with create-soundor-app
 
 Never assemble a Soundor project by hand: the scaffolder resolves a tested
-set of package versions, writes a lockfile, installs, and runs `soundor gen`.
+set of package versions, writes the project with its Rust crate and tests, a
+lockfile, installs, and runs `soundor gen`. Name the 0.23 line, which takes
+its newest patch release, not `@latest`:
 
 ```sh
-npm create soundor-app@latest my-plugin -- --runtime vst3,web
+npm create soundor-app@0.23 my-plugin -- --runtime vst3,web --e2e
 ```
 
-Use npm unless the user asks for pnpm (`pnpm create soundor-app@latest`) or
+Use npm unless the user asks for pnpm (`pnpm create soundor-app@0.23`) or
 the surrounding project already uses it; Yarn and bun are not supported. The
 target directory must not exist. Never run it as `.` in a directory with the
 user's files: it clears the directory.
 
 Answer its questions with flags so that it runs the same with or without a
 terminal: `--runtime vst3`, `--runtime web` or `--runtime vst3,web`, from
-the brief. npm keeps flags before `--` for itself, so put the scaffolder's
-after it; pnpm passes them through as they are
-(`pnpm create soundor-app@latest my-plugin --runtime vst3,web`). Without a
-terminal, a question no flag answers fails with an error naming the flag,
-instead of waiting. Do not pass `--yes` as a shortcut: with `.` it clears
-the directory without asking. [Scaffolding](references/scaffolding.md) has
-the flags and older versions. It ends by printing the next steps.
+the brief. UI tests and Rust tests are included by default; `--e2e` adds
+end-to-end tests of every chosen runtime, which build the plugin and need
+a display (Xvfb on headless Linux) or Playwright's Chromium. Include them
+unless the user does not want them. npm keeps flags before `--` for
+itself, so put the scaffolder's after it; pnpm passes them through as they
+are (`pnpm create soundor-app@0.23 my-plugin --runtime vst3,web --e2e`).
+Without a terminal, a question no flag answers fails with an error naming
+the flag, instead of waiting. Do not pass `--yes` as a shortcut: with `.`
+it clears the directory without asking. [Scaffolding](references/scaffolding.md) has
+every flag. It ends by printing the next steps.
 
 ## 4. Read what was generated, and which versions
 
@@ -82,9 +101,10 @@ npm ls --depth=0
 ```
 
 Learn the project from [the project map](references/project-map.md):
-`soundor.config.ts`, `src/App.tsx`, `lib/src/processor.rs`,
-`lib/src/controller.rs`, `lib/tests/`. Everything under `.soundor/` is
-generated: never edit it.
+`soundor.config.ts`, `src/main.tsx` and `src/app/app.tsx`, the gain
+controls in `src/controls/`, `lib/src/processor.rs`,
+`lib/src/controller.rs`, and the tests in `src/**/__tests__/`, `lib/tests/`
+and `e2e/`. Everything under `.soundor/` is generated: never edit it.
 
 Soundor is pre-1.0 and APIs can change between minor releases.
 
@@ -133,27 +153,45 @@ RustFFT, and numerical tests in depth; use it for any non-trivial DSP.
 
 ## 7. Build the UI
 
-Implement `src/App.tsx` with `@soundor/react` primitives. For knobs,
-sliders, meters, plots and menus, prefer Soundor Components, and Soundor
-Icons for icons, over drawing your own:
+Implement the UI from `src/app/app.tsx`, with a folder per part (`src/app/`,
+`src/controls/`, `src/ui/`) as the template does, using `@soundor/react`
+primitives. For knobs, sliders, meters, plots and menus, prefer Soundor
+Components, and Soundor Icons for icons, over drawing your own. Install the
+versions aligned with Soundor 0.23:
 
 ```sh
-npm install @soundor/components @soundor/icons
+npm install --save-exact @soundor/components@0.9 @soundor/icons@0.5
 ```
 
-Check that their `peerDependencies` (`npm view @soundor/components
-peerDependencies`) accept the installed `@soundor/react` first. Bind
+Check that their `peerDependencies` (`npm view @soundor/components@0.9
+peerDependencies`) accept the installed `@soundor/react` first. Then add
+both to `test.server.deps.inline` in `vitest.config.ts`
+(`server: { deps: { inline: ['@soundor/components', '@soundor/icons'] } }`):
+without it, UI tests that render them fail with
+`Received protocol 'soundor:'`. Bind
 controls to parameters so host automation, gestures and undo work. The
 `soundor-plugin-design` skill covers layout, controls and accessibility.
 
 ## 8. Test
 
-- `npm run test:rust` runs the crate's tests, including the generated
+The template's tests check the template's gain plugin. Change them with
+the plugin, so they test what it does now; do not delete one without a
+replacement.
+
+- `npm run test:rust` runs the crate's tests in `lib/tests/`, including the
   allocation test. Add numerical tests of the DSP: gain, frequency
   response, silence, extreme values, several sample rates and block sizes.
+- `npm test` runs the UI tests (`src/**/__tests__/*.spec.tsx`) in the
+  simulated runtime, in Node.
 - `npm run typecheck`.
-- UI tests need Vitest and Soundor's test packages, which the scaffold does
-  not install; the `soundor-testing` skill says which to add and how.
+- With `--e2e`: `npm run test:vst3` builds the Debug VST3 and tests it in
+  Soundor's VST3 host (on Linux without a display,
+  `xvfb-run -a npm run test:vst3`); `npm run test:web` builds the web
+  version and tests it in Chromium (`npx playwright install chromium`
+  once).
+
+The `soundor-testing` skill covers each kind of test, and adding the ones a
+project was scaffolded without.
 
 ## 9. Run it and look at it
 
@@ -188,8 +226,10 @@ into the user's plugin folders unless they ask.
 ## Before you finish
 
 - [ ] `npm run doctor` reports no failures.
-- [ ] `npm run typecheck` and `npm run test:rust` pass, with tests that
-      check the DSP's output numerically, not only that it runs.
+- [ ] `npm run typecheck`, `npm test` and `npm run test:rust` pass, and
+      the end-to-end tests where the project has them and the machine can
+      run them; the DSP tests check its output numerically, not only that
+      it runs.
 - [ ] Every parameter in the brief exists, is used by the processor, and
       is reachable from the UI.
 - [ ] You have seen a screenshot of the plugin's UI and checked it.

@@ -11,16 +11,19 @@ skills: [soundor-testing, soundor-debug-plugin]
 
 ## Expected behavior
 
-- Adds `@soundor/vitest-e2e` at the project's Soundor version, a Vitest
-  project for it, and a `test:e2e` script that builds the Debug VST3 first.
+- Extends the template's `e2e/vst3/` tests, or, in a project scaffolded
+  without `--e2e`, adds them the same way: `@soundor/vitest-e2e` at the
+  project's Soundor version, `vitest.vst3.config.ts`, and a `test:vst3`
+  script that builds the Debug VST3 first.
 - Uses `launchPlugin()` for UI plus audio and `launchHost()` for state;
   awaits matchers; uses `expect.poll` for host values; no fixed sleeps.
 - Runs the suite under `xvfb-run -a` on Linux without a display.
 
 ## Deliverables
 
-- `vitest.config.ts` projects, `e2e/*.test.ts`, package scripts, and CI
-  steps (xvfb on Ubuntu, artifacts uploaded on failure).
+- `e2e/vst3/*.test.ts`, `vitest.vst3.config.ts` and the `test:vst3` script
+  if they were missing, and CI steps (xvfb on Ubuntu, artifacts uploaded
+  on failure).
 
 ## Verification
 

@@ -3,12 +3,17 @@
 ## The web build in a browser
 
 The web runtime's layout, input and audio are the browser's. Test the
-built site with Playwright, as Orbit and Prism do:
+built site with Playwright, as Orbit and Prism do. A project scaffolded with
+`--e2e` and the web runtime has it set up: `playwright.config.ts`, tests in
+`e2e/web/` (with helpers in `e2e/web/plugin.ts` that play audio and measure
+the output), `scripts/serve.ts` to serve the build, and `npm run test:web`,
+which builds first. Install the browser once, with the user's agreement:
 
 ```sh
-npm install -D @playwright/test
 npx playwright install chromium
 ```
+
+Otherwise install `@playwright/test` and add a config like this one:
 
 ```ts
 // playwright.config.ts
@@ -32,14 +37,14 @@ import { expect, test } from '@playwright/test';
 
 test('the plugin view renders its controls', async ({ page }) => {
   await page.goto('/?embed');
-  await expect(page.getByRole('button', { name: 'Reset' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reset Gain' })).toBeVisible();
 });
 ```
 
-Build first (`npm run build:web`). The web runtime presents Soundor's
-accessibility semantics as ARIA, so role-based locators work. Audio needs a
-user gesture in the page before it starts. `?embed` shows the plugin view
-without the web host's panel.
+Build first (`npm run build:web`; `npm run test:web` does). The web
+runtime presents Soundor's accessibility semantics as ARIA, so role-based
+locators work. Audio needs a user gesture in the page before it starts.
+`?embed` shows the plugin view without the web host's panel.
 
 ## VST3 validation with pluginval
 

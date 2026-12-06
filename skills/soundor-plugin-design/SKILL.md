@@ -17,9 +17,22 @@ conventions users rely on.
 
 ## Start from what exists
 
-This skill uses Soundor 0.22 as its reference. If the project uses a different
-version, check the [release notes](https://github.com/soundor/soundor/releases)
-for changes between versions.
+This skill is aligned with Soundor 0.23 (`soundor`, `@soundor/config`,
+`@soundor/react` and the test packages at 0.23), Soundor Components 0.9
+and Soundor Icons 0.5. Check what the project has with `npm ls --depth=0`.
+
+- **Stay on these versions.** Start new projects with them, and do not
+  upgrade a project past them (to Soundor 0.24, Components 0.10 or Icons
+  0.6) on your own, even when a newer release exists; patch releases
+  (0.23.x, 0.9.x, 0.5.x) are fine. If the user asks for a newer release,
+  tell them this skill was written for 0.23 before you go on.
+- **A project on an older or newer version**: work on it as it is, without
+  changing its versions unless the user asks, and tell them that this skill
+  is aligned with 0.23, so something it describes may be missing or work
+  differently in their version.
+- **Use exactly the API of the installed packages**, not what you remember
+  of Soundor and not only this skill's examples: confirm every call against
+  the project's packages, as below.
 
 1. **Read the installed versions** (`npm ls --depth=0`). Use the packages'
    `.d.ts` files, comments, and shipped code for exact props and exports.
@@ -31,8 +44,11 @@ for changes between versions.
 2. **Use Soundor Components** (`@soundor/components`) for controls,
    menus, meters, plots and layout before drawing your own: they bind to
    parameters (range, mapping, text, reset value, host gestures, undo), and
-   already handle keyboard, fine adjustment and screen readers. Check that
-   its `peerDependencies` accept the installed `@soundor/react`.
+   already handle keyboard, fine adjustment and screen readers. For
+   Soundor 0.23, install
+   `npm install --save-exact @soundor/components@0.9 @soundor/icons@0.5`;
+   on another Soundor version, check that their `peerDependencies` accept
+   the installed `@soundor/react`.
 3. **Use Soundor Icons** (`@soundor/icons/<collection>`, for example
    `import { Play } from '@soundor/icons/lucide'`) for icons; keep to one
    collection per plugin.
@@ -88,8 +104,12 @@ ballistics and performance.
 ## Size, input and accessibility
 
 - Set `editor` in `soundor.config.ts`: a dense, position-based layout
-  scales (`resize: 'scale'`, as Prism and Orbit do); a layout that can
-  reflow uses `resize: 'layout'`. Add a `ResizeGrip` when resizable.
+  scales (`resizable: true` alone scales, as Prism and Orbit do); a layout
+  that can reflow sets `resize: 'layout'`. Add a `ResizeGrip` when
+  resizable.
+- Open web pages with `Link` from `@soundor/react` (a manual, a website, a
+  `mailto:` address), or `openURL()` from `soundor:host` in a press
+  handler; they open only in response to user input.
 - Every control works from the keyboard and has an accessible name; a
   custom control gets an `accessibilityRole`, label and value.
 - Contrast: text and value readouts at least 4.5:1 against their
