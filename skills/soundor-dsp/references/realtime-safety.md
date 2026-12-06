@@ -75,7 +75,7 @@ safety is a property you design and test.
 
    #[test]
    fn processing_does_not_allocate() {
-       let mut processor = TestProcessor::<my_plugin::PluginProcessor>::new()
+       let mut processor = TestProcessor::<plugin::PluginProcessor>::new()
            .block_size(512)
            .channels(2)
            .build();

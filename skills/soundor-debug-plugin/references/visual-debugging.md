@@ -23,7 +23,7 @@ Screenshots are drawn by the engine at the view's scale (the result reports
 Open the image. Then confirm what you see with the tree:
 
 ```sh
-npx soundor driver inspect --text "Gain: 0.0 dB" # bounds, layout, styles
+npx soundor driver inspect --text "0.0 dB"   # bounds, layout, styles
 npx soundor driver tree --json > tree.json
 ```
 

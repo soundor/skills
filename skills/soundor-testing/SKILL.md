@@ -15,9 +15,22 @@ what it should. Each of those needs a test at the layer where it happens.
 
 ## Use what the installed version provides
 
-This skill uses Soundor 0.22 as its reference. If the project uses a different
-version, check the [release notes](https://github.com/soundor/soundor/releases)
-for changes between versions.
+This skill is aligned with Soundor 0.23 (`soundor`, `@soundor/config`,
+`@soundor/react` and the test packages at 0.23). Check what the project
+has with `npm ls --depth=0`.
+
+- **Stay on these versions.** Start new projects with them, and do not
+  upgrade a project past them (to Soundor 0.24) on your own, even when a
+  newer release exists; patch releases (0.23.x) are fine. If the user asks
+  for a newer release, tell them this skill was written for 0.23 before
+  you go on.
+- **A project on an older or newer version**: work on it as it is, without
+  changing its versions unless the user asks, and tell them that this skill
+  is aligned with 0.23, so something it describes may be missing or work
+  differently in their version.
+- **Use exactly the API of the installed packages**, not what you remember
+  of Soundor and not only this skill's examples: confirm every call against
+  the project's packages, as below.
 
 Soundor's testing packages are versioned with the framework. Before writing
 a test, check the installed versions (`npm ls --depth=0`). Read the packages'
@@ -26,7 +39,8 @@ a test, check the installed versions (`npm ls --depth=0`). Read the packages'
 [testing docs](https://soundor.dev/docs/testing) for examples, choosing a test
 strategy, and known limitations. If local files don't answer a version-specific
 question, check the relevant package's matching GitHub release tag. Install
-test packages at the version of the project's `soundor` package. Prefer
+test packages at the version of the project's `soundor` package (0.23 for
+these skills). Prefer
 these tools to general-purpose frameworks: they run the plugin's real contract.
 
 ## Which test for which question
@@ -50,17 +64,23 @@ can and cannot see.
 
 ## Set up
 
-- **Rust**: ready in a new project. `npm run test:rust` runs `soundor gen`
-  and `cargo test`. See [Rust tests](references/rust-tests.md).
-- **UI tests**: the scaffold does not install them. Add `vitest`,
-  `@soundor/vitest`, `vitest-environment-soundor` and
-  `@soundor/testing-library`, and a `vitest.config.ts`. See
-  [UI tests](references/ui-tests.md).
-- **End-to-end**: add `@soundor/vitest-e2e` (and `@soundor/vst3-host`, which
-  VST3 projects already have), a Debug build, and on headless Linux
-  `xvfb-run`. See [End-to-end tests](references/e2e-tests.md).
-- **Web and validation**: Playwright for the web build, pluginval for the
-  VST3. See [Web build and VST3 validation](references/web-and-validation.md).
+A project from `create-soundor-app` 0.23 has its tests set up, unless it
+was scaffolded without them (`--no-tests`, `--no-rust-tests`, or without
+`--e2e`). Start from the template's tests and extend them; add a missing
+kind as the references show, matching the template's layout.
+
+- **Rust**: `lib/tests/`, run by `npm run test:rust` (`soundor gen`, then
+  `cargo test`). See [Rust tests](references/rust-tests.md).
+- **UI tests**: `src/**/__tests__/*.spec.tsx` and `vitest.config.ts`, run
+  by `npm test`. See [UI tests](references/ui-tests.md).
+- **End-to-end, VST3** (`--e2e`): `e2e/vst3/` and `vitest.vst3.config.ts`,
+  run by `npm run test:vst3`, which builds the Debug VST3 first; on
+  headless Linux, under `xvfb-run -a`. See
+  [End-to-end tests](references/e2e-tests.md).
+- **End-to-end, web** (`--e2e`): Playwright tests in `e2e/web/`, run by
+  `npm run test:web`, which builds the web version first. pluginval
+  validates the VST3. See
+  [Web build and VST3 validation](references/web-and-validation.md).
 
 ## Write tests that prove behavior
 

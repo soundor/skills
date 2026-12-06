@@ -6,49 +6,37 @@ cannot see.
 
 ## Set up
 
+A project scaffolded with `--e2e` has them: tests in `e2e/vst3/`, their
+own `vitest.vst3.config.ts`, and `npm run test:vst3`. Put new tests there.
+
+Otherwise add them the same way. `@soundor/vst3-host` is already a dev
+dependency of VST3 projects:
+
 ```sh
-npm install -D @soundor/vitest-e2e@<soundor version>
+npm install -D --save-exact @soundor/vitest-e2e@0.23
 ```
 
-`@soundor/vst3-host` is already a dev dependency of VST3 projects. With UI
-tests beside them, give each its own Vitest project:
-
 ```ts
-// vitest.config.ts
-import { soundor as integration } from '@soundor/vitest';
-import { soundor as e2e } from '@soundor/vitest-e2e';
+// vitest.vst3.config.ts
+import { soundor } from '@soundor/vitest-e2e';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  test: {
-    projects: [
-      {
-        plugins: [integration()],
-        test: {
-          name: 'integration',
-          environment: 'soundor',
-          include: ['src/**/*.test.tsx'],
-        },
-      },
-      {
-        plugins: [e2e({ vst3: '.soundor/debug/vst3/My Plugin.vst3' })],
-        test: { name: 'e2e', include: ['e2e/**/*.test.ts'] },
-      },
-    ],
-  },
+  plugins: [soundor({ vst3: '.soundor/debug/vst3/My Plugin.vst3' })],
+  test: { include: ['e2e/vst3/**/*.test.ts'] },
 });
 ```
 
 ```json
-"test": "vitest run --project integration",
-"test:e2e": "soundor build vst3 --debug && vitest run --project e2e"
+"test:vst3": "soundor build vst3 --debug && vitest run --config vitest.vst3.config.ts"
 ```
 
+- The bundle's file name is `plugin.name` plus `.vst3`.
 - Vitest does not build the plugin. Only Debug builds
   (`soundor build vst3 --debug`, in `.soundor/debug/vst3/`) connect a UI;
   a stale bundle is not detected, so build first, as this script does.
 - Tests with an editor need a display: on Linux without one, run
-  `xvfb-run -a npm run test:e2e`. `launchHost()` needs none.
+  `xvfb-run -a npm run test:vst3`. `launchHost()` needs none.
 - End-to-end tests run in Node beside the plugin: they cannot import its
   components or `soundor:*` modules.
 
@@ -71,10 +59,11 @@ test('gain scales the audio', async () => {
 
 test('Reset in the UI restores the default', async () => {
   const plugin = await launchPlugin();
+  const slider = plugin.getByRole('adjustable', { name: 'Gain' });
   await plugin.parameter('Gain').set({ plain: 6 });
-  await expect(plugin.getByText('Gain: 6.0 dB')).toBeVisible();
-  await plugin.getByRole('button', { name: 'Reset' }).click();
-  await expect(plugin.getByText('Gain: 0.0 dB')).toBeVisible();
+  await expect(slider).toHaveValueText('6.0 dB');
+  await plugin.getByRole('button', { name: 'Reset Gain' }).click();
+  await expect(slider).toHaveValueText('0.0 dB');
 });
 ```
 

@@ -6,6 +6,25 @@ changes, important corrections, and compatibility notes.
 
 ## 2026-12-06
 
+- Aligned all six skills with Soundor 0.23, Soundor Components 0.9 and
+  Soundor Icons 0.5. Agents start new projects on those versions
+  (`npm create soundor-app@0.23`, `@soundor/components@0.9`,
+  `@soundor/icons@0.5`), do not upgrade past them on their own (patch
+  releases are fine), and on a project with another version work with what
+  is installed and tell the user that the skills are aligned with 0.23.
+  They take exact APIs from the installed packages, not from memory.
+- The 0.23 template: the UI in `src/app/`, `src/controls/` and `src/ui/`
+  with `src/main.tsx` as its entry; the Rust crate (library `plugin`) comes
+  with the template, and `soundor gen` writes only under `.soundor/`. UI
+  and Rust tests are included; `--e2e` adds end-to-end tests of the VST3
+  (`npm run test:vst3`) and the web build (`npm run test:web`). Agents
+  update the template's tests with the plugin instead of deleting them.
+- Examples use the new starter UI: the readout `0.0 dB` and the
+  `Reset Gain` button.
+- A resizable editor scales by default from 0.23; `resize: 'layout'` opts
+  into reflow. `Link` and `openURL()` open web pages, on user input, and
+  `testHost.openedURLs()` checks them in UI tests.
+
 - The VST3 install command links with `ln -sn` instead of `ln -sfn`, so it
   never replaces something already in the user's plugin folder.
 - Check FunDSP's newest release with `cargo info fundsp` instead of

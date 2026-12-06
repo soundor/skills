@@ -8,8 +8,7 @@
 editor: {
   width: 900,
   height: 560,
-  resizable: true,
-  resize: 'scale',   // or 'layout'
+  resizable: true,  // scales by default; resize: 'layout' reflows
   minWidth: 675,
   minHeight: 420,
   maxWidth: 1800,
@@ -17,12 +16,16 @@ editor: {
 },
 ```
 
-- **`resize: 'scale'`** draws the same layout larger or smaller. Use it
-  for dense, position-based designs where users find controls by place
-  (Prism: 1200 × 720, 75 % to 200 %).
-- **`resize: 'layout'`** (the default) lays the UI out again at the new
-  size; text keeps its size. Use it for UIs with flexible regions (a
-  larger graph, more visible rows), built with flexbox (`flex: 1`).
+- **`resize: 'scale'`** (the default for a resizable editor from Soundor
+  0.23) draws the same layout larger or smaller, and asks the host to keep
+  the aspect ratio (`keepAspectRatio: false` lets the window take any
+  shape). Use it for dense, position-based designs where users find
+  controls by place (Prism: 1200 × 720, 75 % to 200 %).
+- **`resize: 'layout'`** (opt in) lays the UI out again at the new size;
+  text keeps its size. Use it for UIs with flexible regions (a larger
+  graph, more visible rows), built with flexbox (`flex: 1`). Before 0.23
+  it was the default, so an older project's `resizable: true` without
+  `resize` reflows.
 - Hosts may impose sizes outside the limits; `fit: 'contain'` (default)
   centres the UI with bands around it, `'cover'` fills the window and
   `useViewSize().safeArea` tells the UI where its designed area is.

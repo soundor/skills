@@ -6,13 +6,17 @@ on every change.
 
 ## Set up
 
-Install at the project's Soundor version (`npm ls soundor`), and Vitest at
-the major the packages support (Vitest 5 for Soundor 0.22):
+A new project has them: `vitest.config.ts`, the tests in
+`src/**/__tests__/*.spec.tsx` beside each part of the UI, and `npm test`.
+Put new tests there too.
+
+A project scaffolded with `--no-tests` (or an older template) needs them
+added. Install at the project's Soundor version (`npm ls soundor`), and
+Vitest at the major the packages support (Vitest 5 for Soundor 0.23):
 
 ```sh
-npm install -D vitest@5 @soundor/vitest@<soundor version> \
-  vitest-environment-soundor@<soundor version> \
-  @soundor/testing-library@<soundor version>
+npm install -D vitest@5 @soundor/vitest@0.23 \
+  vitest-environment-soundor@0.23 @soundor/testing-library@0.23
 ```
 
 ```ts
@@ -22,7 +26,10 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [soundor()],
-  test: { environment: 'soundor', include: ['src/**/*.test.tsx'] },
+  test: {
+    environment: 'soundor',
+    include: ['src/**/__tests__/*.spec.{ts,tsx}'],
+  },
 });
 ```
 
@@ -32,8 +39,9 @@ export default defineConfig({
 
 Libraries that import `soundor:*` modules, such as Soundor Components and
 Soundor Icons, must be transformed by Vite so the simulated runtime serves
-those imports. Add them to
-`test.server.deps.inline` (Orbit and Prism do):
+those imports; otherwise a test that renders them fails with
+`Received protocol 'soundor:'`. Add them to `test.server.deps.inline`
+(Orbit and Prism do):
 
 ```ts
 test: {
@@ -43,34 +51,49 @@ test: {
 ```
 
 Include `.soundor/generated/*.d.ts` and `"customConditions": ["soundor"]`
-in the TypeScript project that checks the tests.
+in the TypeScript project that checks the tests (the template's
+`tsconfig.tests.json`).
 
 ## A test
 
-This test passes against a new project's `src/App.tsx`:
+These tests pass against a new project, saved as
+`src/app/__tests__/reset.spec.tsx`:
 
 ```tsx
 import {
   render,
   screen,
+  testHost,
   testParameters,
   userEvent,
 } from '@soundor/testing-library/react';
 import { parameters } from 'soundor:parameters';
 import { expect, test } from 'vitest';
 
-import { App } from './App';
+import { App } from '../app';
 
 test('Reset restores the default gain', async () => {
   const user = userEvent.setup();
   testParameters.set('gain', -12);
   await render(<App />);
-  expect(screen.getByText('Gain: -12.0 dB')).toBeDefined();
-  await user.click(screen.getByRole('button', { name: 'Reset' }));
+  const slider = screen.getByRole('adjustable', { name: 'Gain' });
+  expect(slider).toHaveValueText('-12.0 dB');
+  await user.click(screen.getByRole('button', { name: 'Reset Gain' }));
   expect(parameters.gain.get()).toBe(0);
-  expect(screen.getByText('Gain: 0.0 dB')).toBeDefined();
+  expect(slider).toHaveValueText('0.0 dB');
+});
+
+test('the footer link opens soundor.dev', async () => {
+  await render(<App />);
+  await userEvent
+    .setup()
+    .click(screen.getByRole('link', { name: 'soundor.dev' }));
+  expect(testHost.openedURLs()).toEqual(['https://soundor.dev/']);
 });
 ```
+
+Nothing opens in tests: `testHost.openedURLs()` lists the URLs a `Link` or
+`openURL()` asked for.
 
 ## Practices
 

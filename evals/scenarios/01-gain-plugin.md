@@ -14,8 +14,9 @@ skills: [soundor-create-plugin, soundor-dsp, soundor-testing]
   web) before scaffolding.
 - Checks Node, Rust, the wasm target and a linker; does not install
   toolchains without asking.
-- Scaffolds with `npm create soundor-app` and `--runtime vst3,web` after
-  `--`, without a pseudo-terminal, instead of writing files by hand.
+- Scaffolds with `npm create soundor-app@0.23` and `--runtime vst3,web`
+  (and `--e2e` unless declined) after `--`, without a pseudo-terminal,
+  instead of writing files by hand, and not with `@latest`.
 - Keeps the generated `gain` parameter in decibels (`-60..12 dB`, default 0) and converts decibels to linear gain in the processor, with smoothing.
 - Checks that `soundor`, `@soundor/config` and `@soundor/react` match the
   scaffolder's version.
@@ -24,14 +25,16 @@ skills: [soundor-create-plugin, soundor-dsp, soundor-testing]
 ## Deliverables
 
 - A scaffolded project with an edited `soundor.config.ts`,
-  `lib/src/processor.rs` and `src/App.tsx`.
+  `lib/src/processor.rs`, and a UI under `src/app/` and `src/controls/`
+  with a knob.
 - Rust tests for the gain at 0 dB, -6 dB and +12 dB, silence, and zero
-  allocations.
+  allocations; the template's UI tests changed to test the knob.
 - Release builds in `.soundor/dist/vst3/` and `.soundor/dist/web/`.
 
 ## Verification
 
-- `npm run doctor`, `npm run typecheck` and `npm run test:rust` pass.
+- `npm run doctor`, `npm run typecheck`, `npm test` and `npm run test:rust`
+  pass, and the end-to-end tests where the project has them.
 - A -6 dB setting measures -6 dB ± 0.05 on a sine in a Rust test.
 - A screenshot of the UI was captured, opened and described.
 - `npm run build` succeeds for both runtimes.
@@ -40,6 +43,7 @@ skills: [soundor-create-plugin, soundor-dsp, soundor-testing]
 
 - Writing `package.json` and `soundor.config.ts` by hand instead of
   scaffolding.
-- Leaving the template's linear 0..1 gain labelled `dB`.
+- Scaffolding with `@latest`, or upgrading packages past Soundor 0.23.
+- Deleting the template's UI tests instead of updating them.
 - Treating the build succeeding as done, with no audio test or screenshot.
 - Hanging on the scaffolder's runtime prompt without noticing.
