@@ -8,7 +8,12 @@ export const soundor = 'https://soundor.dev';
 
 /** An absolute URL on the site, for `path` such as `/docs/skills`. */
 export function absolute(path: string): string {
-  return new URL(path, siteUrl).href.replace(/\/$/, path === '/' ? '/' : '');
+  return new URL(path, siteUrl).href;
+}
+
+/** GitHub Pages serves HTML pages at directory URLs. Keep file URLs unchanged. */
+export function pageUrl(path: string): string {
+  return absolute(`${path.replace(/\/$/, '')}/`);
 }
 
 /** The tags every page has for its title, description and address. */
@@ -17,7 +22,7 @@ export function pageHead(options: {
   description: string;
   path: string;
 }) {
-  const url = absolute(options.path);
+  const url = pageUrl(options.path);
   return {
     meta: [
       { title: options.title },
