@@ -123,7 +123,7 @@ function Home() {
                   variant: 'primary',
                   className: 'gap-1.5 px-4 py-2.5',
                 })}
-                to="/docs/$"
+                to="/docs/$/"
                 params={{ _splat: '' }}
               >
                 Get started
@@ -197,7 +197,7 @@ function Home() {
               </ol>
               <Link
                 className="mt-6 inline-flex items-center gap-1 text-sm text-fd-primary"
-                to="/docs/$"
+                to="/docs/$/"
                 params={{ _splat: 'first-plugin' }}
               >
                 Walk through it
@@ -226,7 +226,7 @@ function Home() {
             <p className="mt-4 text-center text-sm text-fd-muted-foreground">
               <Link
                 className="underline underline-offset-2"
-                to="/docs/$"
+                to="/docs/$/"
                 params={{ _splat: 'agents' }}
               >
                 Using skills with coding agents
@@ -246,7 +246,7 @@ function Home() {
               New to Soundor? Read the{' '}
               <a
                 className="underline underline-offset-2"
-                href={`${soundor}/docs`}
+                href={`${soundor}/docs/`}
               >
                 framework documentation
               </a>
