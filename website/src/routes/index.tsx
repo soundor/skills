@@ -246,7 +246,7 @@ function Home() {
               New to Soundor? Read the{' '}
               <a
                 className="underline underline-offset-2"
-                href={`${soundor}/docs`}
+                href={`${soundor}/docs/`}
               >
                 framework documentation
               </a>

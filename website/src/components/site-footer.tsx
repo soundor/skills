@@ -29,10 +29,10 @@ function Legal() {
         .
       </p>
       <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
-        <a className={link} href={`${soundor}/privacy`}>
+        <a className={link} href={`${soundor}/privacy/`}>
           Privacy
         </a>
-        <a className={link} href={`${soundor}/brand`}>
+        <a className={link} href={`${soundor}/brand/`}>
           Brand
         </a>
       </nav>
