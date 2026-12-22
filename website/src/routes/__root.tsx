@@ -4,12 +4,10 @@ import {
   Outlet,
   Scripts,
 } from '@tanstack/react-router';
-import DefaultSearchDialog, {
-  type DefaultSearchDialogProps,
-} from 'fumadocs-ui/components/dialog/search-default';
 import { RootProvider } from 'fumadocs-ui/provider/tanstack';
 
 import { Analytics } from '../components/analytics';
+import { SearchDialog } from '../components/search-dialog';
 import { siteDescription, siteName, siteUrl } from '../site';
 
 import styles from '../styles.css?url';
@@ -53,11 +51,5 @@ function Root() {
         <Scripts />
       </body>
     </html>
-  );
-}
-
-function SearchDialog(props: DefaultSearchDialogProps) {
-  return (
-    <DefaultSearchDialog {...props} type="static" api="/search-index.json" />
   );
 }
