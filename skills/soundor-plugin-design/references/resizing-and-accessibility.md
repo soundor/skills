@@ -68,6 +68,9 @@ Soundor maps accessibility props to UI Automation (Windows), AT-SPI
 
 - Components use tokens; `ThemeProvider` and `createTheme` from
   `@soundor/components/theme` override tokens and component slots.
+- Components default to the dark theme. To preserve the appearance of an
+  older plugin that relied on the light default, wrap its UI in
+  `<ThemeProvider theme="light">`.
 - A light theme is optional. If offered, keep it a user setting (in
   `soundor:storage`, shared by the plugin's instances), define both themes
   with the same tokens, and check contrast in each.

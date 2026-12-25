@@ -12,11 +12,11 @@ Put new tests there too.
 
 A project scaffolded with `--no-tests` (or an older template) needs them
 added. Install at the project's Soundor version (`npm ls soundor`), and
-Vitest at the major the packages support (Vitest 5 for Soundor 0.23):
+Vitest at the major the packages support (Vitest 5 for Soundor 0.26):
 
 ```sh
-npm install -D vitest@5 @soundor/vitest@0.23 \
-  vitest-environment-soundor@0.23 @soundor/testing-library@0.23
+npm install -D vitest@5 @soundor/vitest@0.26 \
+  vitest-environment-soundor@0.26 @soundor/testing-library@0.26
 ```
 
 ```ts

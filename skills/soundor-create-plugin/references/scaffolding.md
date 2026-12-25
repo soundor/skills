@@ -22,17 +22,22 @@ that way, and upgrade them together (the CLI, `@soundor/config` and
 `@soundor/react` share a release; the runtimes and the VST3 host have their
 own versions).
 
+When upgrading an older project to Soundor 0.26, update the runtime
+packages with the CLI, regenerate the SDK, and rebuild the Rust library
+for every target. The controller ABI changed in 0.25 and the processor
+ABI changed in 0.26.
+
 ## Commands
 
 ```sh
-npm create soundor-app@0.23 my-plugin -- --runtime vst3,web --e2e   # npm
-pnpm create soundor-app@0.23 my-plugin --runtime vst3,web --e2e     # pnpm
+npm create soundor-app@0.26 my-plugin -- --runtime vst3,web --e2e   # npm
+pnpm create soundor-app@0.26 my-plugin --runtime vst3,web --e2e     # pnpm
 ```
 
-`@0.23` takes the newest 0.23.x release, the one these skills are aligned
+`@0.26` takes the newest 0.26.x release, the one these skills are aligned
 with. Do not use `@latest`: after a new minor release it scaffolds a
 version these skills do not describe. Name an exact version
-(`create-soundor-app@0.23.0`) to reproduce a project.
+(`create-soundor-app@0.26.0`) to reproduce a project.
 
 The directory must not exist. `.` scaffolds into the current directory, and
 after a confirmation (or with `--yes`, without one) removes everything in
@@ -54,7 +59,7 @@ without a terminal:
 | `--e2e`, `--no-e2e`               | end-to-end tests of every chosen runtime, in `e2e/vst3/` and `e2e/web/` (left out by default)                            |
 | `--yes`, `-y`                     | everything else with the defaults (VST3, the detected package manager or npm), and clears a non-empty `.` without asking |
 
-- With npm, flags before `--` are npm's own: `npm create soundor-app@0.23
+- With npm, flags before `--` are npm's own: `npm create soundor-app@0.26
   my-plugin --runtime web` loses the flag. Put the scaffolder's after `--`.
   pnpm passes them through without one.
 - Without a terminal (or with `CI` set), a question no flag answers ends the
@@ -62,7 +67,7 @@ without a terminal:
   non-zero. npm does not ask "Ok to proceed?" for the download either.
 - Avoid `--yes` unless the user wants its defaults: it chooses the runtime
   for them and empties a non-empty current directory.
-- `npm create soundor-app@0.23 -- --help` lists the flags of the version
+- `npm create soundor-app@0.26 -- --help` lists the flags of the version
   you run.
 - `--e2e` adds Playwright for the web tests; its Chromium is a separate
   download (`npx playwright install chromium`), so ask before installing
@@ -72,7 +77,7 @@ without a terminal:
 A failed run exits non-zero. Then check the result: `package.json` should list
 `@soundor/vst3-runtime`, `@soundor/web-runtime`, or both, and `lib/` should
 exist. `soundor`, `@soundor/config` and `@soundor/react` should be the
-scaffolder's own version (0.23.x): right after a release the registry may
+scaffolder's own version (0.26.x): right after a release the registry may
 not list the new packages yet, and the scaffolder falls back to older
 compatible ones. If they differ, delete the project and scaffold again
 later, or tell the user.
@@ -80,12 +85,12 @@ later, or tell the user.
 ## Adding the other runtime later
 
 Install the runtime package at the version released with the project's
-Soundor (for 0.23: `@soundor/web-runtime@0.20`, `@soundor/vst3-runtime@0.4`
-and `@soundor/vst3-host@0.3`; check its `peerDependencies`), add its factory
+Soundor (for 0.26: `@soundor/web-runtime@0.23`, `@soundor/vst3-runtime@0.7`
+and `@soundor/vst3-host@0.3.6`; check its `peerDependencies`), add its factory
 to `runtimes` in `soundor.config.ts`, and add the scripts:
 
 ```sh
-npm install --save-exact @soundor/web-runtime@0.20
+npm install --save-exact @soundor/web-runtime@0.23
 ```
 
 ```ts

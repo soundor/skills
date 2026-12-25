@@ -18,11 +18,11 @@ session, so it settles them first, and shows you what it assumed.
 It checks Node.js, Rust and the platform's linker, then scaffolds:
 
 ```npm
-npm create soundor-app@0.23 my-plugin -- --runtime vst3,web --e2e
+npm create soundor-app@0.26 my-plugin -- --runtime vst3,web --e2e
 ```
 
 The runtimes (VST3, Web or both) come from the brief as flags, so the
-scaffolder needs no interactive terminal. `@0.23` is the Soundor release
+scaffolder needs no interactive terminal. `@0.26` is the Soundor release
 the skills are aligned with; the agent does not move past it on its own.
 The project has `soundor.config.ts` (the contract), `lib/` (the Rust
 crate) and `src/` (the React UI), each with tests, and dependencies

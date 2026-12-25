@@ -4,6 +4,16 @@ Changes to the Soundor skills, newest first. Add a dated entry when a change
 affects how agents use the skills, including new or renamed skills, workflow
 changes, important corrections, and compatibility notes.
 
+## 2026-12-25
+
+- Aligned all six skills with Soundor 0.26, Soundor Components 0.14 and
+  Soundor Icons 0.8. Updated the scaffolding, runtime and test package pins,
+  the website guides and the affected evaluation scenarios.
+- Documented temporary state lifetimes, preset resets, stored preset values
+  and audition. Added guidance for audio enum state and skipping DSP work
+  used only by a visible editor.
+- Updated the design guidance for the dark default theme and `Plot.safeZone`.
+
 ## 2026-12-06
 
 - Aligned all six skills with Soundor 0.23, Soundor Components 0.9 and

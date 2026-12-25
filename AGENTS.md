@@ -63,7 +63,7 @@ Run `pnpm check` before finishing a change.
   another skill (`the soundor-testing skill`) instead of linking to its
   files; relative links must stay inside the skill.
 - **Aligned with one release.** Every `SKILL.md` names the versions it is
-  aligned with (now Soundor 0.23, Components 0.9, Icons 0.5) and tells
+  aligned with (now Soundor 0.26, Components 0.14, Icons 0.8) and tells
   agents to stay on them, to warn on projects with other versions, and to
   take exact APIs from the installed packages. Move all skills to a new
   release together, in one PR. Otherwise teach workflows that carry across
