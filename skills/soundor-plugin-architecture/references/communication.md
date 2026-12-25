@@ -27,9 +27,13 @@ snapped to the step; subscribers hear changes, not repeated writes.
 
 Typed application data, declared under `schema.state` with a default per
 field. Named state types (structs and enums) belong in `schema.types`.
-The UI reads it with `soundor:state` (`useStateValue` in React); the
-controller with `ctx.state`. Fields with `audio: true` (numbers, booleans,
-and arrays of them with a `maxLength`) also reach the processor as a
+The UI reads it with `soundor:state` (`useStateValue` in React) and the
+controller uses `ctx.state`. The table assumes persistent state. Instance
+and editor state live only in memory. Instance state can opt in to History
+per edit and editor state stays out of History.
+
+Fields with `audio: true` (numbers, booleans, enums, and arrays of those
+types with a `maxLength`) also reach the processor as a
 coherent snapshot at the start of the next block; all audio fields together
 may take at most 8 MiB.
 

@@ -13,7 +13,7 @@ Otherwise add them the same way. `@soundor/vst3-host` is already a dev
 dependency of VST3 projects:
 
 ```sh
-npm install -D --save-exact @soundor/vitest-e2e@0.23
+npm install -D --save-exact @soundor/vitest-e2e@0.26
 ```
 
 ```ts

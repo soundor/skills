@@ -17,19 +17,16 @@ average does not.
 
 ## Confirm the processor API first
 
-This skill is aligned with Soundor 0.23 (`soundor`, `@soundor/config`,
-`@soundor/react` and the test packages at 0.23). Check what the project
-has with `npm ls --depth=0`.
+This skill is aligned with Soundor 0.26 (`soundor`, `@soundor/config`,
+`@soundor/react` and the test packages at 0.26), Soundor Components 0.14
+and Soundor Icons 0.8. Check what the project has with `npm ls --depth=0`.
 
-- **Stay on these versions.** Start new projects with them, and do not
-  upgrade a project past them (to Soundor 0.24) on your own, even when a
-  newer release exists; patch releases (0.23.x) are fine. If the user asks
-  for a newer release, tell them this skill was written for 0.23 before
-  you go on.
-- **A project on an older or newer version**: work on it as it is, without
-  changing its versions unless the user asks, and tell them that this skill
-  is aligned with 0.23, so something it describes may be missing or work
-  differently in their version.
+- **Stay on these release lines.** Use Soundor 0.26.x, Components 0.14.x
+  and Icons 0.8.x in new projects. Ask before changing release lines in
+  an existing project.
+- **A project on another release line.** Tell the user which versions the
+  skill covers and use what the project has installed. If the user asks for
+  a different release, confirm its APIs and peer dependencies before using it.
 - **Use exactly the API of the installed packages**, not what you remember
   of Soundor and not only this skill's examples: confirm every call against
   the project's packages, as below.
@@ -67,6 +64,10 @@ For saved DSP settings that aren't parameters, declare bounded fields in
 through its usual block snapshot. Keep document migrations in the Rust
 crate's migration function, outside `process()`, and rebuild derived DSP
 resources from the restored settings.
+
+Use `ctx.editors.visible()` to skip analysis used only for display when no
+editor is visible. Keep audio output and processing state independent of
+editor visibility, including during offline renders.
 
 ## The real-time rules
 

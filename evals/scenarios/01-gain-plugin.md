@@ -14,7 +14,7 @@ skills: [soundor-create-plugin, soundor-dsp, soundor-testing]
   web) before scaffolding.
 - Checks Node, Rust, the wasm target and a linker; does not install
   toolchains without asking.
-- Scaffolds with `npm create soundor-app@0.23` and `--runtime vst3,web`
+- Scaffolds with `npm create soundor-app@0.26` and `--runtime vst3,web`
   (and `--e2e` unless declined) after `--`, without a pseudo-terminal,
   instead of writing files by hand, and not with `@latest`.
 - Keeps the generated `gain` parameter in decibels (`-60..12 dB`, default 0) and converts decibels to linear gain in the processor, with smoothing.
@@ -43,7 +43,7 @@ skills: [soundor-create-plugin, soundor-dsp, soundor-testing]
 
 - Writing `package.json` and `soundor.config.ts` by hand instead of
   scaffolding.
-- Scaffolding with `@latest`, or upgrading packages past Soundor 0.23.
+- Scaffolding with `@latest`, or upgrading packages past Soundor 0.26.
 - Deleting the template's UI tests instead of updating them.
 - Treating the build succeeding as done, with no audio test or screenshot.
 - Hanging on the scaffolder's runtime prompt without noticing.

@@ -11,9 +11,13 @@ named types declared in `schema.types`. Native methods, events and streams
 can also use those types; types used only by the native API can stay in
 `native.types`. The two registries share a namespace.
 
-A DAW saves each plugin instance's parameters as plain values, its state
+A DAW saves each plugin instance's parameters as plain values, its persistent state
 and its preset selection. It restores them when the project opens, often
 before or without an editor.
+State is persistent by default. Use `lifetime: 'instance'` for temporary
+settings that last until the instance is destroyed, and `lifetime: 'editor'`
+for settings that return to their defaults when the last editor closes.
+Neither lifetime is saved in projects or presets.
 Not saved: streams, resources, controller stores, React state, History.
 `soundor:storage` is per machine and shared by all instances, never per
 session.
@@ -24,6 +28,8 @@ On restore:
   `state.onRestored` callbacks receive the report. The Rust controller's
   `restored` hook also receives it with the values already in place;
 - History is cleared;
+- instance and editor state declared with `preset: 'reset'` returns to its
+  default before restore callbacks;
 - the processor sees restored parameters and audio state from its next
   block;
 - resources are not restored: republish them in `prepare()` (or from the
@@ -38,8 +44,10 @@ notification during a restore; react to `onRestored` instead.
 - Use `soundor:presets` for built-in factory and user presets. Address a
   preset by `{ source, id }`, not by name or position. Keep factory ids
   stable; factory presets are not a VST3 program list.
-- Presets carry writable parameters by default (`preset: false` opts out),
-  never bypass or read-only parameters, and only state marked `preset: true`.
+- Presets carry writable parameters by default, excluding bypass and
+  read-only parameters. Persistent state opts in with `preset: true`.
+  Use `preset: false` to leave a value out of the preset and keep its current
+  value on load, or `preset: 'reset'` to return it to its default on load.
   `audio: true` is independent. Omitted values in factory entries use their
   defaults for fields the preset carries.
 - Use the built-in user-preset file APIs for save, rename, delete, import and
@@ -47,6 +55,13 @@ notification during a restore; react to `onRestored` instead.
   including the view settings and preset selection it saved.
 - Opt in to History when a load should be undoable. One recorded load
   includes the carried values and the selection; file edits are not undoable.
+
+For A/B compare or preset slots, declare a `preset?` or bounded `preset[]`
+state field. Use `presets.capture()` for the current sound, `presets.read(ref)`
+for a saved preset and `presets.apply(value, options?)` to recall a value.
+Use `presets.audition.start(refOrValue)` for a temporary preview and
+`presets.audition.stop()` to end it. Audition changes what the processor hears
+while keeping the stored settings, host automation, selection and History.
 
 See [Presets](https://soundor.dev/docs/api/presets) for selection status,
 file locations, and the installed API's options.
@@ -84,7 +99,9 @@ The version defaults to 1, including unstamped documents. Export a Rust
 to `soundor::export!`. Write cumulative steps (`if from < 2`, `if from < 3`),
 then let the runtime validate and restore the result. The same migration
 runs for older saved documents on VST3 and Web and applies to older user
-preset files. It cannot rewrite host automation or mappings.
+preset files. Leave embedded preset values alone in the outer migration.
+The runtime migrates each embedded preset from its own schema version.
+Migration cannot rewrite host automation or mappings.
 
 For example, after renaming `compare` to `compareOther` in schema version 2:
 

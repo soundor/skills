@@ -81,3 +81,8 @@ Bound Components do it. A custom control without the hooks calls
 Show state changes immediately: pressed, focused (keyboard focus ring),
 disabled, bypassed. Bypass dims the processing section rather than hiding
 it.
+
+On a `Plot` with draggable handles, reserve space with `safeZone` so handles
+at the edge have room. Use `true` for standard markers or specify the pixel
+allowance for custom handles. When upgrading an older plot, replace
+`autoSafeZone` and `axisLabelGap` with `safeZone`.

@@ -18,19 +18,16 @@ Rust crate that processes audio, and `src/` is the React UI, each with its
 tests. The same project builds a VST3 plugin and a web build that runs in a
 browser.
 
-This skill is aligned with Soundor 0.23 (`soundor`, `@soundor/config`,
-`@soundor/react` and the test packages at 0.23), Soundor Components 0.9
-and Soundor Icons 0.5. Check what the project has with `npm ls --depth=0`.
+This skill is aligned with Soundor 0.26 (`soundor`, `@soundor/config`,
+`@soundor/react` and the test packages at 0.26), Soundor Components 0.14
+and Soundor Icons 0.8. Check what the project has with `npm ls --depth=0`.
 
-- **Stay on these versions.** Start new projects with them, and do not
-  upgrade a project past them (to Soundor 0.24, Components 0.10 or Icons
-  0.6) on your own, even when a newer release exists; patch releases
-  (0.23.x, 0.9.x, 0.5.x) are fine. If the user asks for a newer release,
-  tell them this skill was written for 0.23 before you go on.
-- **A project on an older or newer version**: work on it as it is, without
-  changing its versions unless the user asks, and tell them that this skill
-  is aligned with 0.23, so something it describes may be missing or work
-  differently in their version.
+- **Stay on these release lines.** Use Soundor 0.26.x, Components 0.14.x
+  and Icons 0.8.x in new projects. Ask before changing release lines in
+  an existing project.
+- **A project on another release line.** Tell the user which versions the
+  skill covers and use what the project has installed. If the user asks for
+  a different release, confirm its APIs and peer dependencies before using it.
 - **Use exactly the API of the installed packages**, not what you remember
   of Soundor and not only this skill's examples: confirm every call against
   the project's packages, as step 4 describes.
@@ -53,8 +50,8 @@ example. Settle at least:
 
 ## 2. Check the machine
 
-Check Soundor 0.23's Node.js requirement with
-`npm view soundor@0.23 engines.node` and
+Check Soundor 0.26's Node.js requirement with
+`npm view soundor@0.26 engines.node` and
 compare it with `node --version`. You also need npm or pnpm, and Rust
 stable with Cargo. The web runtime needs
 `rustup target add wasm32-unknown-unknown`; VST3 needs the platform's linker
@@ -68,14 +65,14 @@ toolchains without the user's agreement. After scaffolding,
 
 Never assemble a Soundor project by hand: the scaffolder resolves a tested
 set of package versions, writes the project with its Rust crate and tests, a
-lockfile, installs, and runs `soundor gen`. Name the 0.23 line, which takes
+lockfile, installs, and runs `soundor gen`. Name the 0.26 line, which takes
 its newest patch release, not `@latest`:
 
 ```sh
-npm create soundor-app@0.23 my-plugin -- --runtime vst3,web --e2e
+npm create soundor-app@0.26 my-plugin -- --runtime vst3,web --e2e
 ```
 
-Use npm unless the user asks for pnpm (`pnpm create soundor-app@0.23`) or
+Use npm unless the user asks for pnpm (`pnpm create soundor-app@0.26`) or
 the surrounding project already uses it; Yarn and bun are not supported. The
 target directory must not exist. Never run it as `.` in a directory with the
 user's files: it clears the directory.
@@ -87,7 +84,7 @@ end-to-end tests of every chosen runtime, which build the plugin and need
 a display (Xvfb on headless Linux) or Playwright's Chromium. Include them
 unless the user does not want them. npm keeps flags before `--` for
 itself, so put the scaffolder's after it; pnpm passes them through as they
-are (`pnpm create soundor-app@0.23 my-plugin --runtime vst3,web --e2e`).
+are (`pnpm create soundor-app@0.26 my-plugin --runtime vst3,web --e2e`).
 Without a terminal, a question no flag answers fails with an error naming
 the flag, instead of waiting. Do not pass `--yes` as a shortcut: with `.`
 it clears the directory without asking. [Scaffolding](references/scaffolding.md) has
@@ -157,13 +154,13 @@ Implement the UI from `src/app/app.tsx`, with a folder per part (`src/app/`,
 `src/controls/`, `src/ui/`) as the template does, using `@soundor/react`
 primitives. For knobs, sliders, meters, plots and menus, prefer Soundor
 Components, and Soundor Icons for icons, over drawing your own. Install the
-versions aligned with Soundor 0.23:
+versions aligned with Soundor 0.26:
 
 ```sh
-npm install --save-exact @soundor/components@0.9 @soundor/icons@0.5
+npm install --save-exact @soundor/components@0.14 @soundor/icons@0.8
 ```
 
-Check that their `peerDependencies` (`npm view @soundor/components@0.9
+Check that their `peerDependencies` (`npm view @soundor/components@0.14
 peerDependencies`) accept the installed `@soundor/react` first. Then add
 both to `test.server.deps.inline` in `vitest.config.ts`
 (`server: { deps: { inline: ['@soundor/components', '@soundor/icons'] } }`):

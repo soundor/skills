@@ -7,10 +7,10 @@ rendering and open the image.
 
 `@soundor/driver/vst3` loads a Debug build in Soundor's VST3 host, opens its
 editor, and gives a Driver for the UI beside the host for audio. Install the
-Driver at the project's Soundor version (0.23 for these skills):
+Driver at the project's Soundor version (0.26 for these skills):
 
 ```sh
-npm install -D --save-exact @soundor/driver@0.23
+npm install -D --save-exact @soundor/driver@0.26
 npx soundor build vst3 --debug
 ```
 
