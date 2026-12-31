@@ -35,6 +35,12 @@ function Legal() {
         <a className={link} href={`${soundor}/brand/`}>
           Brand
         </a>
+        <a
+          className={link}
+          href={`${import.meta.env.BASE_URL}licenses/THIRD-PARTY-NOTICES.txt`}
+        >
+          Third-party notices
+        </a>
       </nav>
     </div>
   );
